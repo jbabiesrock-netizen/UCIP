@@ -184,6 +184,138 @@ _CHAINS: dict[int, ChainConfig] = {
             "HyperCore perp liquidations are NOT permissionless — out of scope."
         ),
     ),
+    143: ChainConfig(
+        chain_id=143,
+        name="Monad",
+        short_name="monad",
+        native_symbol="MON",
+        explorer="https://monadscan.com",
+        rpc_env_var="MONAD_RPC_URL",
+        block_time_seconds=0.4,
+        has_public_mempool=False,
+        flash_loan_sources=(
+            FlashLoanSource(
+                name="AaveV3",
+                address="0x69a5F9AD4f96ebf0a0C792dD42a01cC5C0102fef",
+                fee_bps=5,
+                note="Native Aave V3 deployment, not a fork",
+            ),
+        ),
+        protocol_addresses={
+            "aave_v3": "0x69a5F9AD4f96ebf0a0C792dD42a01cC5C0102fef",
+            "aave_v3_provider": "0x34793Fb9935F7bB5E5aE920fb963F39063E7A615",
+        },
+        notes=(
+            "PRIMARY CANDIDATE. Native Aave V3 (~$224M supplied / ~$176M borrowed). "
+            "No global mempool: validators keep local mempools and RPC nodes forward "
+            "txs to the next 3 leaders, so there is no public gas auction to lose. "
+            "Also hosts Curvance, Morpho Blue, Euler V2."
+        ),
+    ),
+    196: ChainConfig(
+        chain_id=196,
+        name="X Layer",
+        short_name="xlayer",
+        native_symbol="OKB",
+        explorer="https://www.oklink.com/xlayer",
+        rpc_env_var="XLAYER_RPC_URL",
+        block_time_seconds=1.0,
+        has_public_mempool=False,
+        flash_loan_sources=(
+            FlashLoanSource(
+                name="AaveV3",
+                address="0xE3F3Caefdd7180F884c01E57f65Df979Af84f116",
+                fee_bps=5,
+                note="Native Aave V3 deployment",
+            ),
+        ),
+        protocol_addresses={
+            "aave_v3": "0xE3F3Caefdd7180F884c01E57f65Df979Af84f116",
+            "aave_v3_provider": "0xdFf435BCcf782f11187D3a4454d96702eD78e092",
+        },
+        notes=(
+            "SECONDARY. Native Aave V3 (~$146M supplied / ~$80M borrowed). "
+            "OKX-aligned OP Stack chain, low searcher density."
+        ),
+    ),
+    9745: ChainConfig(
+        chain_id=9745,
+        name="Plasma",
+        short_name="plasma",
+        native_symbol="XPL",
+        explorer="https://plasmascan.to",
+        rpc_env_var="PLASMA_RPC_URL",
+        block_time_seconds=1.0,
+        has_public_mempool=False,
+        flash_loan_sources=(
+            FlashLoanSource(
+                name="AaveV3",
+                address="0x925a2A7214Ed92428B5b1B090F80b25700095e12",
+                fee_bps=5,
+                note="Native Aave V3 deployment",
+            ),
+        ),
+        protocol_addresses={
+            "aave_v3": "0x925a2A7214Ed92428B5b1B090F80b25700095e12",
+            "aave_v3_provider": "0x061D8e131F26512348ee5FA42e2DF1bA9d6505E9",
+        },
+        notes=(
+            "WATCHLIST. Native Aave V3, high utilisation (borrowed reported above "
+            "supplied, which is either genuine leverage or a DefiLlama artefact \u2014 "
+            "verify on-chain before trusting). Stablecoin-first chain, so collateral "
+            "is mostly correlated and liquidation bonuses are thin."
+        ),
+    ),
+    57073: ChainConfig(
+        chain_id=57073,
+        name="Ink",
+        short_name="ink",
+        native_symbol="ETH",
+        explorer="https://explorer.inkonchain.com",
+        rpc_env_var="INK_RPC_URL",
+        block_time_seconds=1.0,
+        has_public_mempool=False,
+        flash_loan_sources=(
+            FlashLoanSource(
+                name="Tydro",
+                address="",  # fill from Tydro docs before use
+                fee_bps=5,
+                note="Aave V3 fork; Ink has no native Aave deployment",
+            ),
+        ),
+        protocol_addresses={
+            "tydro": "",
+        },
+        notes=(
+            "WATCHLIST. ~$456M in Tydro, almost no competing searchers. Costs an "
+            "adapter because it is an Aave fork rather than Aave itself."
+        ),
+    ),
+    146: ChainConfig(
+        chain_id=146,
+        name="Sonic",
+        short_name="sonic",
+        native_symbol="S",
+        explorer="https://sonicscan.org",
+        rpc_env_var="SONIC_RPC_URL",
+        block_time_seconds=1.0,
+        has_public_mempool=True,
+        flash_loan_sources=(
+            FlashLoanSource(
+                name="AaveV3",
+                address="0x5362dBb1e601abF3a4c14c22ffEdA64042E5eAA3",
+                fee_bps=5,
+                note="Native Aave V3, but only ~$2.6M supplied",
+            ),
+        ),
+        protocol_addresses={
+            "aave_v3": "0x5362dBb1e601abF3a4c14c22ffEdA64042E5eAA3",
+        },
+        notes=(
+            "REJECTED for now. Aave V3 is live but holds only ~$2.6M supplied; "
+            "there is not enough borrow to generate liquidation flow."
+        ),
+    ),
     84532: ChainConfig(
         chain_id=84532,
         name="Base Sepolia",

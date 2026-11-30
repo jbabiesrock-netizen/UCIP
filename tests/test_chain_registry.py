@@ -155,3 +155,48 @@ def test_decode_rejects_wrong_length():
     adapter = AaveV3Adapter("0x0", chain_id=8453)
     with pytest.raises(ValueError):
         adapter.decode_account_data("0x" + "00" * 10, "0xabc")
+
+
+class TestLowCompetitionChains:
+    """The less-crowded candidates, pinned so they cannot drift silently."""
+
+    def test_monad_is_a_native_aave_chain(self):
+        chain = resolve_chain("monad")
+        assert chain.chain_id == 143
+        assert chain.address_for("aave_v3") == "0x69a5F9AD4f96ebf0a0C792dD42a01cC5C0102fef"
+        assert chain.supports_flash_loans()
+
+    def test_monad_has_no_public_mempool(self):
+        # Local-mempool design: no gas auction to lose, so private orderflow
+        # buys nothing here. The submission strategy depends on this flag.
+        assert resolve_chain(143).has_public_mempool is False
+
+    def test_xlayer_is_a_native_aave_chain(self):
+        chain = resolve_chain("xlayer")
+        assert chain.chain_id == 196
+        assert chain.address_for("aave_v3") == "0xE3F3Caefdd7180F884c01E57f65Df979Af84f116"
+
+    def test_plasma_is_a_native_aave_chain(self):
+        chain = resolve_chain("plasma")
+        assert chain.chain_id == 9745
+        assert chain.address_for("aave_v3") == "0x925a2A7214Ed92428B5b1B090F80b25700095e12"
+
+    def test_ink_is_flagged_as_a_fork_not_aave(self):
+        chain = resolve_chain("ink")
+        assert "aave_v3" not in chain.protocol_addresses
+        assert "tydro" in chain.protocol_addresses
+
+    def test_sonic_is_present_but_not_recommended(self):
+        chain = resolve_chain("sonic")
+        assert chain.chain_id == 146
+        assert "REJECTED" in chain.notes
+
+    def test_all_mainnet_chains_have_unique_ids_and_names(self):
+        ids = [c.chain_id for c in list_chains()]
+        names = [c.short_name for c in list_chains()]
+        assert len(ids) == len(set(ids))
+        assert len(names) == len(set(names))
+
+    def test_every_mainnet_chain_resolves_its_rpc_env_var(self):
+        for chain in list_chains(mainnet_only=True):
+            assert chain.rpc_env_var.endswith("_RPC_URL")
