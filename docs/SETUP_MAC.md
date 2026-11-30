@@ -84,6 +84,31 @@ To avoid typing it every time, cache it:
 git config --global credential.helper osxkeychain
 ```
 
+#### If you already have a token, hand it to `gh` instead
+
+This is cleaner than typing it into a password prompt, because `gh` stores it
+in the macOS keychain and `git` then picks it up automatically:
+
+```bash
+read -rs GH_PAT          # paste the token, press Enter; nothing echoes
+echo "$GH_PAT" | gh auth login --with-token
+unset GH_PAT
+gh auth setup-git        # makes git use gh's stored credential
+gh auth status           # should say: Logged in to github.com
+```
+
+`read -rs` keeps the token out of your shell history. Never run
+`export GITHUB_TOKEN=ghp_...` directly — that line lands in `~/.zsh_history`
+in plain text, and history files get synced, backed up and pasted into bug
+reports.
+
+> **A `ghp_` token is a password to your whole account.** Do not put it in
+> `.env`, do not commit it, and do not paste it into a chat window. `.env` is
+> git-ignored but it is also the file you will most likely copy to another
+> machine or share while debugging. If a token is ever exposed, revoke it at
+> github.com/settings/tokens immediately — deleting the local copy is not
+> enough, because the token remains valid until revoked.
+
 ### Option C — zip, no git at all
 
 On the repo page: **Code → Download ZIP**. Then:
