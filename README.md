@@ -2,10 +2,11 @@
 
 # Unified Crypto Intelligence Platform (UCIP)
 
-Read-only Polygon/Aave research, liquidation intelligence, and a paper-trading
-phase with a written graduation gate.
+Read-only Aave research, liquidation intelligence, and a paper-trading phase
+with a written graduation gate. Chain-agnostic: Polygon is the regression
+baseline, Monad is the primary venue.
 
-**Version 0.2.0** · Python 3.11+ · 104 tests passing
+**Version 0.5.0** · Python 3.11+ · 278 tests passing
 
 ---
 
@@ -25,8 +26,14 @@ The guiding rule is simple: *live trading is earned, not switched on.*
 or just run the script:
 
 ```bash
+git clone https://github.com/jbabiesrock-netizen/UCIP.git ucip
+cd ucip
 chmod +x setup.sh && ./setup.sh
 ```
+
+The repository is private, so the clone needs authentication — see
+[`docs/SETUP_MAC.md`](docs/SETUP_MAC.md) §1 for `gh auth login`, token, and zip
+options.
 
 Manual install (any OS):
 
@@ -40,7 +47,13 @@ python main.py report      # 21 Polygon Aave reserves, classified
 python main.py dashboard   # local read-only UI at http://127.0.0.1:8765
 python main.py scan --offline   # score liquidation opportunities
 python main.py signals --candles data/samples/ethusdt_1h_sample.json
-python3 -m pytest          # 148 tests
+python3 -m pytest          # 278 tests
+```
+
+Verify a borrower on any chain in the registry:
+
+```bash
+python main.py verify 0x... --chain monad
 ```
 
 For live data commands (`verify`, `scan`), copy `.env.example` to `.env` and
@@ -55,12 +68,12 @@ fill in your own keys. `.env` is git-ignored.
 | `python main.py status` | Platform components and safety switches |
 | `python main.py report [--json]` | Reserve intelligence from local snapshots |
 | `python main.py dashboard` | Serve the read-only dashboard |
-| `python main.py verify 0x...` | Verify one borrower's health factor |
+| `python main.py verify 0x... [--chain monad]` | Verify one borrower's health factor on any registered chain |
 | `python main.py paper add ...` | Record a simulated trade |
 | `python main.py paper metrics` | Win rate, net profit, drawdown, days |
 | `python main.py paper gate` | Pass/fail against graduation criteria |
 | `python main.py paper reset` | Clear the paper ledger |
-| `python main.py scan [--offline]` | Discover → verify → score → persist opportunities |
+| `python main.py scan [--offline] [--chain monad]` | Discover → verify → score → persist opportunities |
 | `python main.py scan --offline --paper` | Also record profitable finds as **pending predictions** |
 | `python main.py paper predictions` | Show every prediction and how it resolved |
 | `python main.py paper observe [--offline]` | Re-check pending predictions and settle them |

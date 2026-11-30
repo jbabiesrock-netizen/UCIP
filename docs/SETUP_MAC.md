@@ -50,19 +50,69 @@ python3 --version
 Don't run it out of `~/Downloads`. That folder is for things you're about to
 delete, and macOS treats it specially.
 
+The repository lives at `github.com/jbabiesrock-netizen/UCIP` and it is
+**private**, so cloning needs authentication. GitHub does not accept your
+account password over HTTPS any more; use one of the two methods below.
+
+### Option A — GitHub CLI (recommended)
+
+`gh` handles the login once and remembers it, so you never paste a token.
+
 ```bash
-mkdir -p ~/Projects
-cd ~/Projects
-unzip ~/Downloads/ucip-v0.3.zip -d ucip
+brew install gh
+gh auth login          # choose: GitHub.com → HTTPS → login with a browser
+mkdir -p ~/Projects && cd ~/Projects
+gh repo clone jbabiesrock-netizen/UCIP ucip
 cd ucip
 ```
 
-You should now see `main.py`, `setup.sh`, `requirements.txt`, and folders like
-`signals/`, `engines/`, `dashboard/`.
+### Option B — plain git with a personal access token
 
-> **If `unzip` complains the file doesn't exist**, check the actual name:
-> `ls ~/Downloads | grep ucip`. If you downloaded it more than once, macOS may
-> have named it `ucip-v0.3-2.zip`.
+Create a token at **github.com/settings/tokens** (classic, scope `repo`), then:
+
+```bash
+mkdir -p ~/Projects && cd ~/Projects
+git clone https://github.com/jbabiesrock-netizen/UCIP.git ucip
+# username: your GitHub username
+# password: paste the token, not your account password
+cd ucip
+```
+
+To avoid typing it every time, cache it:
+
+```bash
+git config --global credential.helper osxkeychain
+```
+
+### Option C — zip, no git at all
+
+On the repo page: **Code → Download ZIP**. Then:
+
+```bash
+mkdir -p ~/Projects && cd ~/Projects
+unzip ~/Downloads/UCIP-main.zip -d ucip
+cd ucip
+```
+
+A zip has no `.git` folder, so you cannot pull updates later and `git` commands
+will fail. Fine for reading the code, not for working on it.
+
+### Check you have the right thing
+
+You should see `main.py`, `setup.sh`, `requirements.txt`, and folders like
+`chain/`, `engines/`, `dashboard/`. Confirm the history is intact:
+
+```bash
+git log --oneline -3
+```
+
+You should see the merge commit `f0ead12` at the top.
+
+> **Already have an older copy of UCIP on this machine?** Do not clone on top of
+> it and do not try to merge the two by hand. Clone fresh into `~/Projects/ucip`,
+> confirm it works, then move the old folder aside. Your old copy has local
+> commits that were never pushed, and mixing them in is how a working tree
+> becomes unexplainable.
 
 ---
 
@@ -211,15 +261,36 @@ open -e .env
 ```
 
 ```
+# Primary venue
+MONAD_RPC_URL=https://rpc.monad.xyz
+
+# Regression baseline
 POLYGON_RPC_URL=https://polygon-mainnet.g.alchemy.com/v2/YOUR_KEY
+
+# Borrower discovery (Polygon only, for now)
 SUBGRAPH_API=your_graph_api_key
 AAVE_POLYGON_SUBGRAPH_ID=your_subgraph_deployment_id
 ```
 
-Free tiers are enough. **`.env` is git-ignored** — it will never be committed.
-Never paste a private key into it. This project does not need one, and
-`Platform.validate_config()` will refuse to start if execution flags are ever
-turned on.
+`https://rpc.monad.xyz` is a free public endpoint and is enough to run
+`verify` against Monad — that path only uses `eth_call`, which is unmetered.
+It is **not** enough for borrower discovery: every free Monad endpoint caps
+`eth_getLogs` at roughly 10 blocks per request, which cannot walk history.
+
+**`.env` is git-ignored** — it will never be committed. Never paste a private
+key into it. This project does not need one, and `Platform.validate_config()`
+will refuse to start if execution flags are ever turned on.
+
+Check it took:
+
+```bash
+python main.py verify 0x000000000000000000000000000000000000dEaD --chain monad
+```
+
+You should see `NETWORK: Monad`, `CHAIN ID: 143`, `HEALTH FACTOR: MAX`, and
+`CLASSIFICATION: no_debt`. If you see `MONAD_RPC_URL is missing`, `.env` is not
+being read — confirm you are in the project root and that `.env` sits beside
+`main.py`.
 
 ---
 
@@ -258,7 +329,13 @@ Recommended extensions: Python, Pylance, Ruff.
 | `operation not permitted` on setup.sh | Quarantine flag | `xattr -d com.apple.quarantine setup.sh` |
 | Tests fail after you edit code | Real bug | Don't proceed. Fix it. That's the point of the suite |
 | `POLYGON_RPC_URL is missing` | `.env` not filled | Only `verify`/`scan` need it; fill `.env` |
-| Dashboard shows "Unable to build report" | Snapshots missing | Re-unzip; `data/onchain/` must exist |
+| `MONAD_RPC_URL is missing` | `.env` not filled | Add it; the free `https://rpc.monad.xyz` works for `verify` |
+| `Wrong network: expected Monad chain 143` | Wrong RPC in `.env` | You pointed `MONAD_RPC_URL` at a different chain |
+| `RPC error: ... Method not found` | Node lacks a legacy method | Should not happen; selectors are computed locally now |
+| `block range too large` | Free RPC log cap | Use a paid RPC or the subgraph for discovery |
+| `Authentication failed` on clone | Password instead of token | Use `gh auth login`, or a personal access token |
+| `Repository not found` on clone | Private repo, not signed in | Same fix; confirm the repo name spelling |
+| Dashboard shows "Unable to build report" | Snapshots missing | Re-clone; `data/onchain/` must exist |
 
 ---
 

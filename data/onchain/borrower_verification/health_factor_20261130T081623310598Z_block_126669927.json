@@ -1,0 +1,38 @@
+{
+  "network": "Monad",
+  "chain_id": 143,
+  "chain_short_name": "monad",
+  "block_number": 126669927,
+  "checked_at_utc": "2026-11-30T08:16:23.310598+00:00",
+  "pool_address": "0x69a5F9AD4f96ebf0a0C792dD42a01cC5C0102fef",
+  "wallet_address": "0x000000000000000000000000000000000000dEaD",
+  "account_data": {
+    "total_collateral_base_raw": "0",
+    "total_debt_base_raw": "0",
+    "available_borrows_base_raw": "0",
+    "total_collateral_usd_approx": "0",
+    "total_debt_usd_approx": "0",
+    "available_borrows_usd_approx": "0",
+    "liquidation_threshold_bps": 0,
+    "liquidation_threshold_percent": "0",
+    "ltv_bps": 0,
+    "ltv_percent": "0",
+    "health_factor_raw": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+    "health_factor": null
+  },
+  "adapter_crosscheck": {
+    "agrees": true,
+    "health_factor": "1E+30",
+    "debt_usd": "0",
+    "collateral_usd": "0"
+  },
+  "classification": "no_debt",
+  "read_only": true,
+  "wallet_used": false,
+  "transaction_sent": false,
+  "limitations": [
+    "Health factor is an account-level screening result, not proof that a liquidation will execute.",
+    "Profitability, collateral availability, debt-token availability, close factor, and execution conditions require separate verification.",
+    "USD base values are approximate and use the protocol's 8-decimal base-unit convention."
+  ]
+}
