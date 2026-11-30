@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UCIP — Liquidation Opportunities</title>
+<link rel="stylesheet" href="opportunities.css">
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body>
+<div class="shell">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">&#9670;</div>
+      <div>
+        <h1>UNIFIED CRYPTO INTELLIGENCE</h1>
+        <p>Liquidation Opportunities</p>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="index.html">Reserves</a>
+      <a href="opportunities.html" aria-current="page">Opportunities</a>
+      <a href="pnl.html">P&amp;L</a>
+      <a href="learn.html">Learning Center</a>
+    </nav>
+  </header>
+
+  <div id="stats" class="stats"></div>
+  <section id="predictions" class="predictions" hidden></section>
+  <div id="meta" class="meta" hidden></div>
+  <div id="body"></div>
+
+  <div class="safety-strip" id="safety" hidden>
+    <span>read-only</span>
+    <span>no wallet</span>
+    <span>no keys</span>
+    <span>no transaction sent</span>
+  </div>
+
+  <footer class="foot">
+    <div id="source"></div>
+    <div>Scored with Aave V3 close factor, liquidation bonus, slippage and gas.</div>
+  </footer>
+</div>
+
+<script src="opportunities.js"></script>
+</body>
+</html>

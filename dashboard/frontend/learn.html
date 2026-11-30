@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UCIP — Candle Learning Center</title>
+<link rel="stylesheet" href="learn.css">
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body>
+<div class="shell">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">&#9670;</div>
+      <div>
+        <h1>UNIFIED CRYPTO INTELLIGENCE</h1>
+        <p>Candle Learning Center</p>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="index.html">Reserves</a>
+      <a href="opportunities.html">Opportunities</a>
+      <a href="pnl.html">P&amp;L</a>
+      <a href="learn.html" aria-current="page">Learning Center</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h2>Learn the candle.<br>Then trust the signal.</h2>
+      <p>
+        Every pattern below is drawn from real candle data and checked against
+        the exact detector that produces live trade signals. Nothing here is a
+        stock illustration &mdash; if a diagram and the engine ever disagree,
+        the build fails.
+      </p>
+      <div class="hero-note">
+        <strong>Read-only.</strong>
+        <span>This page reads local JSON. No wallet, no keys, no orders.</span>
+      </div>
+    </div>
+
+    <div class="anatomy">
+      <h3>Candle anatomy</h3>
+      <p>Four prices per bar: open, high, low, close.</p>
+      <svg viewBox="0 0 320 200" role="img" aria-label="Diagram of a bullish and a bearish candle">
+        <defs>
+          <linearGradient id="upFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2ee69b" stop-opacity="0.95"/>
+            <stop offset="100%" stop-color="#2ee69b" stop-opacity="0.55"/>
+          </linearGradient>
+          <linearGradient id="downFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ff5f6d" stop-opacity="0.95"/>
+            <stop offset="100%" stop-color="#ff5f6d" stop-opacity="0.55"/>
+          </linearGradient>
+        </defs>
+
+        <!-- bullish -->
+        <line x1="80" y1="30" x2="80" y2="170" stroke="#2ee69b" stroke-width="2"/>
+        <rect x="62" y="70" width="36" height="70" rx="3" fill="url(#upFill)"/>
+        <text x="80" y="24" fill="#b3a6c4" font-size="9" text-anchor="middle">high</text>
+        <text x="80" y="186" fill="#b3a6c4" font-size="9" text-anchor="middle">low</text>
+        <text x="110" y="76" fill="#2ee69b" font-size="9">close</text>
+        <text x="110" y="146" fill="#2ee69b" font-size="9">open</text>
+        <text x="80" y="112" fill="#0d1a14" font-size="9" text-anchor="middle" font-weight="700">BODY</text>
+
+        <!-- bearish -->
+        <line x1="230" y1="30" x2="230" y2="170" stroke="#ff5f6d" stroke-width="2"/>
+        <rect x="212" y="70" width="36" height="70" rx="3" fill="url(#downFill)"/>
+        <text x="230" y="24" fill="#b3a6c4" font-size="9" text-anchor="middle">high</text>
+        <text x="230" y="186" fill="#b3a6c4" font-size="9" text-anchor="middle">low</text>
+        <text x="258" y="76" fill="#ff5f6d" font-size="9">open</text>
+        <text x="258" y="146" fill="#ff5f6d" font-size="9">close</text>
+      </svg>
+    </div>
+  </section>
+
+  <div class="section-head">
+    <h3>Pattern library</h3>
+    <span id="count">loading&hellip;</span>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <footer class="foot">
+    <div class="safety">
+      <span>read-only</span>
+      <span>no wallet</span>
+      <span>no keys</span>
+      <span>no orders</span>
+    </div>
+    <div id="stamp"></div>
+  </footer>
+</div>
+
+<script src="learn.js"></script>
+</body>
+</html>

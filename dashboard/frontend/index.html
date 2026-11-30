@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#160d25">
+    <meta
+        name="description"
+        content="Unified Crypto Intelligence Platform. Local, read-only reserve intelligence."
+    >
+    <title>UCIP | Unified Crypto Intelligence Platform</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+    <div class="app-shell">
+
+        <header class="topbar">
+            <div class="brand">
+                <div class="brand-mark">U</div>
+                <div>
+                    <h1>UCIP</h1>
+                    <p>Unified Crypto Intelligence Platform</p>
+                </div>
+            </div>
+
+            <div class="header-status">
+                <a class="learn-link" href="opportunities.html">Opportunities &rarr;</a>
+                <a class="learn-link" href="pnl.html">P&amp;L &rarr;</a>
+                <a class="learn-link" href="learn.html">Learning Center &rarr;</a>
+                <span class="status-dot"></span>
+                <span>LOCAL RESEARCH MODE</span>
+            </div>
+        </header>
+
+        <main>
+            <section class="welcome-section">
+                <div>
+                    <p class="eyebrow">INTELLIGENCE OVERVIEW</p>
+                    <h2>Reserve Intelligence</h2>
+                    <p class="section-description">
+                        Polygon Aave reserve configuration, capacity,
+                        and historical research.
+                    </p>
+                </div>
+
+                <div class="refresh-area">
+                    <span id="last-updated">Waiting for data...</span>
+                    <button id="refresh-button" type="button">
+                        Refresh Data
+                    </button>
+                </div>
+            </section>
+
+            <section class="safety-banner" aria-live="polite">
+                <div class="safety-icon">✓</div>
+                <div>
+                    <strong>Read-only research environment</strong>
+                    <p>
+                        No wallet connections, private keys,
+                        transactions, or automated execution.
+                    </p>
+                </div>
+            </section>
+
+            <section class="metrics-grid" aria-label="Reserve overview">
+                <article class="metric-card">
+                    <p class="metric-label">TOTAL RESERVES</p>
+                    <strong id="total-reserves">--</strong>
+                    <span>Polygon Aave</span>
+                </article>
+
+                <article class="metric-card">
+                    <p class="metric-label">WITHIN CONFIGURED CAPS</p>
+                    <strong id="within-caps">--</strong>
+                    <span>Supply and borrowing</span>
+                </article>
+
+                <article class="metric-card">
+                    <p class="metric-label">ABOVE CONFIGURED CAPS</p>
+                    <strong id="above-caps">--</strong>
+                    <span>One or more capacity limits</span>
+                </article>
+
+                <article class="metric-card">
+                    <p class="metric-label">RESTRICTED ACTIVITY</p>
+                    <strong id="restricted-activity">--</strong>
+                    <span>Configuration restrictions</span>
+                </article>
+            </section>
+            <section class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">RESERVE CLASSIFICATION</p>
+                        <h2>Intelligence Categories</h2>
+                    </div>
+                </div>
+
+                <div class="category-grid" id="category-grid">
+                    <p class="empty-state">Loading reserve categories...</p>
+                </div>
+            </section>
+            <section class="warning-panel" id="historical-warning">
+                <div class="warning-icon">!</div>
+                <div>
+                    <h3>Historical comparison safeguard</h3>
+                    <p id="historical-message">
+                        Waiting for source-block validation.
+                    </p>
+                </div>
+            </section>
+
+            <section class="panel">
+                    <div class="panel-heading">
+    <div>
+        <p class="eyebrow">POLYGON MAINNET</p>
+        <h2>Reserve Explorer</h2>
+    </div>
+
+    <div class="reserve-controls">
+        <select id="reserve-sort" aria-label="Sort reserves">
+            <option value="symbol">Reserve Symbol</option>
+            <option value="supply_remaining">Supply Remaining</option>
+            <option value="borrow_remaining">Borrowing Remaining</option>
+            <option value="supply_status">Supply Capacity Status</option>
+            <option value="borrow_status">Borrowing Capacity Status</option>
+        </select>
+
+        <button
+            id="reserve-sort-direction"
+            class="secondary-button"
+            type="button"
+            aria-label="Change sort direction"
+        >
+            ↑ Ascending
+        </button>
+
+        <input
+            id="reserve-search"
+            type="search"
+            placeholder="Search symbol or contract address..."
+            aria-label="Search reserves"
+        >
+    </div>
+</div>                
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>RESERVE</th>
+                                <th>SUPPLY CAPACITY</th>
+                                <th>BORROW CAPACITY</th>
+                                <th>NEW SUPPLY</th>
+                                <th>NEW BORROWING</th>
+                                <th>SAME SOURCE BLOCK</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="reserve-table-body">
+                            <tr>
+                                <td colspan="6" class="empty-state">
+                                    Waiting for reserve data...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p class="table-note">
+                    Capacity classifications describe configured reserve
+                    limits. They do not establish borrower liquidation
+                    eligibility or permission to transact.
+                </p>
+            </section>
+            <section
+                id="reserve-detail-panel"
+                class="panel reserve-detail-panel"
+                hidden
+                aria-live="polite"
+            >
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">RESERVE INTELLIGENCE</p>
+                        <h2 id="detail-reserve-title">
+                            Reserve Details
+                        </h2>
+                    </div>
+                    <button
+                        id="close-detail-button"
+                        class="secondary-button"
+                        type="button"
+                    >
+                        Close
+                    </button>
+                </div>
+
+                <div id="reserve-detail-content">
+                    <p class="empty-state">
+                        Select a reserve to inspect its details.
+                    </p>
+                </div>
+            </section>
+
+            <section class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">DATA PROVENANCE</p>
+                        <h2>Source Snapshots</h2>
+                    </div>
+                </div>
+
+                <div id="source-snapshots" class="source-grid">
+                    <p class="empty-state">Waiting for source metadata...</p>
+                </div>
+            </section>
+
+            <section class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">PLATFORM PROTECTION</p>
+                        <h2>Safety Status</h2>
+                    </div>
+                </div>
+
+                <div id="safety-status" class="safety-grid">
+                    <p class="empty-state">Waiting for safety metadata...</p>
+                </div>
+            </section>
+
+            <div id="error-message" class="error-message" role="alert"></div>
+        </main>
+
+        <footer>
+            <p>
+                UCIP · Local Research Environment · Polygon Mainnet
+            </p>
+            <p>
+                Research intelligence only. No transaction execution.
+            </p>
+        </footer>
+
+    </div>
+
+    <script src="/app.js" defer></script>
+</body>
+</html>
