@@ -367,10 +367,23 @@ def cmd_scan(args) -> int:
             config=config,
             persist=not args.no_persist,
             snapshots_dir=Path(args.snapshots_dir) if args.snapshots_dir else None,
+            chain=args.chain,
         )
     else:
         from engines.liquidation.borrower_discovery import discover_borrowers
         from engines.liquidation.health_factor_verifier import verify_borrower
+
+        # Borrower discovery still reads the Aave Polygon subgraph. Verifying
+        # Monad wallets discovered from a Polygon subgraph would produce a
+        # confidently wrong report, so refuse instead of guessing.
+        if str(args.chain).strip().lower() not in ("polygon", "137"):
+            print(
+                f"Live discovery is Polygon-only (the Aave subgraph is the "
+                f"Polygon one). Use --offline with snapshots for {args.chain}, "
+                f"or verify individual wallets with "
+                f"`python main.py verify <wallet> --chain {args.chain}`."
+            )
+            return 2
 
         print(f"Discovering borrowers (max {args.max_pages} pages)...")
         borrowers = discover_borrowers(max_pages=args.max_pages)
@@ -380,7 +393,7 @@ def cmd_scan(args) -> int:
         accounts = []
         for index, wallet in enumerate(wallets, start=1):
             try:
-                snapshot = verify_borrower(wallet)
+                snapshot = verify_borrower(wallet, chain=args.chain)
             except Exception as exc:  # network/RPC failure on one wallet
                 print(f"  [{index}/{len(wallets)}] {wallet}: skipped ({exc})")
                 continue
@@ -390,7 +403,11 @@ def cmd_scan(args) -> int:
                 print(f"  [{index}/{len(wallets)}] verified")
 
         report, path = run_scan(
-            accounts, config=config, persist=not args.no_persist, source="graph+rpc"
+            accounts,
+            config=config,
+            persist=not args.no_persist,
+            source="graph+rpc",
+            chain=args.chain,
         )
 
     counts = report["counts"]
@@ -497,7 +514,7 @@ def cmd_signals(args) -> int:
 def cmd_verify(args) -> int:
     from engines.liquidation.health_factor_verifier import verify_borrower
 
-    result = verify_borrower(args.wallet)
+    result = verify_borrower(args.wallet, chain=args.chain)
     print(json.dumps(result, indent=2, default=str))
     return 0
 
@@ -588,6 +605,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     verify = sub.add_parser("verify", help="Verify one borrower's health factor")
     verify.add_argument("wallet")
+    verify.add_argument(
+        "--chain",
+        default="polygon",
+        help="Chain id or short name from chain/registry.py (default: polygon)",
+    )
 
     scan = sub.add_parser(
         "scan", help="Score liquidation opportunities (read-only)"
@@ -611,6 +633,11 @@ def build_parser() -> argparse.ArgumentParser:
         "--snapshots-dir",
         default=None,
         help="Directory of verification snapshots for --offline",
+    )
+    scan.add_argument(
+        "--chain",
+        default="polygon",
+        help="Chain id or short name from chain/registry.py (default: polygon)",
     )
 
     signals = sub.add_parser(

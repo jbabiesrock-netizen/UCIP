@@ -221,3 +221,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Foundry
+contracts/out/
+contracts/cache/
+contracts/lib/
+
+# Keep in-tree Solidity libs
+!contracts/src/lib/
+!contracts/src/lib/**
