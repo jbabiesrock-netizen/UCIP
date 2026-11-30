@@ -1,0 +1,31 @@
+{
+  "network": "Polygon",
+  "chain_id": 137,
+  "block_number": 97459634,
+  "checked_at_utc": "2026-11-17T05:55:19.883076+00:00",
+  "pool_address": "0x794a61358D6845594F94dc1DB02A252b5b4814aD",
+  "wallet_address": "0x6024d1a32468a532f5c6cb2f0472574158c2cbc9",
+  "account_data": {
+    "total_collateral_base_raw": "240292426166161",
+    "total_debt_base_raw": "81725115179485",
+    "available_borrows_base_raw": "110508825753443",
+    "total_collateral_usd_approx": "2402924.26166161",
+    "total_debt_usd_approx": "817251.15179485",
+    "available_borrows_usd_approx": "1105088.25753443",
+    "liquidation_threshold_bps": 8300,
+    "liquidation_threshold_percent": "83",
+    "ltv_bps": 8000,
+    "ltv_percent": "80",
+    "health_factor_raw": "2440409086972796612",
+    "health_factor": "2.440409086972796612"
+  },
+  "classification": "healthy",
+  "read_only": true,
+  "wallet_used": false,
+  "transaction_sent": false,
+  "limitations": [
+    "Health factor is an account-level screening result, not proof that a liquidation will execute.",
+    "Profitability, collateral availability, debt-token availability, close factor, and execution conditions require separate verification.",
+    "USD base values are approximate and use the protocol's 8-decimal base-unit convention."
+  ]
+}

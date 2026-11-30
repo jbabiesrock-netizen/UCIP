@@ -1,0 +1,792 @@
+{
+  "project": "Unified Crypto Intelligence Platform",
+  "dataset": "Polygon Aave V3 reserve capacity classification",
+  "network": "Polygon Mainnet",
+  "chain_id": 137,
+  "pool_address": "0x794a61358D6845594F94dc1DB02A252b5b4814aD",
+  "block_number": 97456110,
+  "block_hash": "0xd5bdbe0b36ea52eeef7a1e8dac8a0615e7c4e4977ea1144cfc52fad4d1e48bbe",
+  "block_timestamp_utc": "2026-11-17T04:27:14+00:00",
+  "captured_at_utc": "2026-11-17T04:40:31.620770+00:00",
+  "source_utilization_snapshot": "polygon_aave_utilization_20261117T042726627395Z_block_97456110.json",
+  "reserve_count": 21,
+  "read_only": true,
+  "wallet_used": false,
+  "transaction_sent": false,
+  "classification_method": "Independent reserve status flags and integer cap comparisons using same-block source measurements.",
+  "reserves": [
+    {
+      "symbol": "DAI",
+      "underlying_token_address": "0x8f3cf7ad23cd3cadbd9735aff958023239c6a063",
+      "decimals": 18,
+      "supply_capacity": {
+        "status": "WITHIN_CONFIGURED_CAP",
+        "balance_raw": "3386180665802320043164377",
+        "configured_cap_whole_tokens": 3890000,
+        "configured_cap_raw": "3890000000000000000000000",
+        "remaining_raw": "503819334197679956835623",
+        "exceeded": false
+      },
+      "borrow_capacity": {
+        "status": "WITHIN_CONFIGURED_CAP",
+        "balance_raw": "2604781728718686049216295",
+        "configured_cap_whole_tokens": 3500000,
+        "configured_cap_raw": "3500000000000000000000000",
+        "remaining_raw": "895218271281313950783705",
+        "exceeded": false
+      },
+      "reserve_status": {
+        "active": true,
+        "frozen": false,
+        "paused": false,
+        "borrowing_enabled": true
+      },
+      "permissions": {
+        "new_supply_allowed_by_configuration": true,
+        "new_borrowing_allowed_by_configuration": true
+      },
+      "classification_flags": [],
+      "interpretation": "Cap comparisons are balance measurements against configured caps. They do not establish protocol violations, borrower liquidation eligibility, or permission to transact."
+    },
+    {
+      "symbol": "LINK",
+      "underlying_token_address": "0x53e0bca35ec356bd5dddfebbd1fc0fd03fabad39",
+      "decimals": 18,
+      "supply_capacity": {
+        "status": "WITHIN_CONFIGURED_CAP",
+        "balance_raw": "141125948006560614785676",
+        "configured_cap_whole_tokens": 220000,
+        "configured_cap_raw": "220000000000000000000000",
+        "remaining_raw": "78874051993439385214324",
+        "exceeded": false
+      },
+      "borrow_capacity": {
+        "status": "ABOVE_CONFIGURED_CAP",
+        "balance_raw": "6256335441781810819379",
+        "configured_cap_whole_tokens": 1,
+        "configured_cap_raw": "1000000000000000000",
+        "remaining_raw": "0",
+        "exceeded": true
+      },
+      "reserve_status": {
+        "active": true,
+        "frozen": false,
+        "paused": false,
+        "borrowing_enabled": false
+      },
+      "permissions": {
+        "new_supply_allowed_by_configuration": true,
+        "new_borrowing_allowed_by_configuration": false
+      },
+      "classification_flags": [
+        "NEW_BORROWING_DISABLED",
+        "VARIABLE_DEBT_ABOVE_CONFIGURED_CAP"
+      ],
+      "interpretation": "Cap comparisons are balance measurements against configured caps. They do not establish protocol violations, borrower liquidation eligibility, or permission to transact."
+    },
+    {
+      "symbol": "USDC",
+      "underlying_token_address": "0x2791bca1f2de4661ed88a30c99a7a9449aa84174",
+      "decimals": 6,
+      "supply_capacity": {
+        "status": "ABOVE_CONFIGURED_CAP",
+        "balance_raw": "3205738547681",
+        "configured_cap_whole_tokens": 1,
+        "configured_cap_raw": "1000000",
+        "remaining_raw": "0",
+        "exceeded": true
+      },
+      "borrow_capacity": {
+        "status": "ABOVE_CONFIGURED_CAP",
+        "balance_raw": "2885587479318",
+        "configured_cap_whole_tokens": 1,
+        "configured_cap_raw": "1000000",
+        "remaining_raw": "0",
+        "exceeded": true
+      },
+      "reserve_status": {
+        "active": true,
+        "frozen": true,
+        "paused": false,
+        "borrowing_enabled": false
+      },
+      "permissions": {
+        "new_supply_allowed_by_configuration": false,
+        "new_borrowing_allowed_by_configuration": false
+      },
+      "classification_flags": [
+        "FROZEN",
+        "NEW_SUPPLY_DISABLED",
+        "NEW_BORROWING_DISABLED",
+        "SUPPLY_BALANCE_ABOVE_CONFIGURED_CAP",
+        "VARIABLE_DEBT_ABOVE_CONFIGURED_CAP"
+      ],
+      "interpretation": "Cap comparisons are balance measurements against configured caps. They do not establish protocol violations, borrower liquidation eligibility, or permission to transact."
+    },
+    {
+      "symbol": "WBTC",
+      "underlying_token_address": "0x1bfd67037b42cf73acf2047067bd4f2c47d9bfd6",
+      "decimals": 8,
+      "supply_capacity": {
+        "status": "WITHIN_CONFIGURED_CAP",
+        "balance_raw": "89481801112",
+        "configured_cap_whole_tokens": 1000,
+        "configured_cap_raw": "100000000000",
+        "remaining_raw": "10518198888",
+        "exceeded": false
+      },
+      "borrow_capacity": {
+        "status": "WITHIN_CONFIGURED_CAP",
+        "balance_raw": "2379841346",
+        "configured_cap_whole_tokens": 76,
+        "configured_cap_raw": "7600000000",
+        "remaining_raw": "5220158654",
+        "exceeded": false
+      },
+      "reserve_status": {
+        "active": true,
+        "frozen": false,
+        "paused": false,
+        "borrowing_enabled": true
+      },
+      "permissions": {
+        "new_supply_allowed_by_configuration": true,
+        "new_borrowing_allowed_by_configuration": true
+      },
+      "classification_flags": [],
+      "interpretation": "Cap comparisons are balance measurements against configured caps. They do not establish protocol violations, borrower liquidation eligibility, or permission to transact."
+    },
+    {
+      "symbol": "WETH",
+      "underlying_token_address": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+      "decimals": 18,
+      "supply_capacity": {
+        "status": "WITHIN_CONFIGURED_CAP",
+        "balance_raw": "14746501354254545907051",
+        "configured_cap_whole_tokens": 20000,
+        "configured_cap_raw": "20000000000000000000000",
+        "remaining_raw": "5253498645745454092949",
+        "exceeded": false
+      },
+      "borrow_capacity": {
+        "status": "WITHIN_CONFIGURED_CAP",
+        "balance_raw": "4211116487757174116563",
+        "configured_cap_whole_tokens": 6000,
+        "configured_cap_raw": "6000000000000000000000",
+        "remaining_raw": "1788883512242825883437",
+        "exceeded": false
+      },
+      "reserve_status": {
+        "active": true,
+        "frozen": false,
+        "paused": false,
+        "borrowing_enabled": true
+      },
+      "permissions": {
+        "new_supply_allowed_by_configuration": true,
+        "new_borrowing_allowed_by_configuration": true
+      },
+      "classification_flags": [],
+      "interpretation": "Cap comparisons are balance measurements against configured caps. They do not establish protocol violations, borrower liquidation eligibility, or permission to transact."
+    },
+    {
+      "symbol": "USDT",
+      "underlying_token_address": "0xc2132d05d31c914a87c6611c10748aeb04b58e8f",
+      "decimals": 6,
+      "supply_capacity": {
+        "status": "WITHIN_CONFIGURED_CAP",
+        "balance_raw": "30540811075828",
+        "configured_cap_whole_tokens": 45000000,
+        "configured_cap_raw": "45000000000000",
+        "remaining_raw": "14459188924172",
+        "exceeded": false
+      },
+      "borrow_capacity": {
+        "status": "WITHIN_CONFIGURED_CAP",
+        "balance_raw": "20930724977789",
+        "configured_cap_whole_tokens": 30000000,
+        "configured_cap_raw": "30000000000000",
+        "remaining_raw": "9069275022211",
+        "exceeded": false
+      },
+      "reserve_status": {
+        "active": true,
+        "frozen": false,
+        "paused": false,
+        "borrowing_enabled": true
+      },
+      "permissions": {
+        "new_supply_allowed_by_configuration": true,
+        "new_borrowing_allowed_by_configuration": true
+      },
+      "classification_flags": [],
+      "interpretation": "Cap comparisons are balance measurements against configured caps. They do not establish protocol violations, borrower liquidation eligibility, or permission to transact."
+    },
+    {
+      "symbol": "AAVE",
+      "underlying_token_address": "0xd6df932a45c0f255f85145f286ea0b292b21c90b",
+      "decimals": 18,
+      "supply_capacity": {
+        "status": "WITHIN_CONFIGURED_CAP",
+        "balance_raw": "19310056861403634494306",
+        "configured_cap_whole_tokens": 25300,
+        "configured_cap_raw": "25300000000000000000000",
+        "remaining_raw": "5989943138596365505694",
+        "exceeded": false
+      },
+      "borrow_capacity": {
+        "status": "UNCAPPED",
+        "balance_raw": "0",
+        "configured_cap_whole_tokens": 0,
+        "configured_cap_raw": "0",
+        "remaining_raw": null,
+        "exceeded": false
+      },
+      "reserve_status": {
+        "active": true,
+        "frozen": false,
+        "paused": false,
+        "borrowing_enabled": false
+      },
+      "permissions": {
+        "new_supply_allowed_by_configuration": true,
+        "new_borrowing_allowed_by_configuration": false
+      },
+      "classification_flags": [
+        "NEW_BORROWING_DISABLED"
+      ],
+      "interpretation": "Cap comparisons are balance measurements against configured caps. They do not establish protocol violations, borrower liquidation eligibility, or permission to transact."
+    },
+    {
+      "symbol": "WPOL",
+      "underlying_token_address": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+      "decimals": 18,
+      "supply_capacity": {
+        "status": "WITHIN_CONFIGURED_CAP",
+        "balance_raw": "43364499050860119709067711",
+        "configured_cap_whole_tokens": 65000000,
+        "configured_cap_raw": "65000000000000000000000000",
+        "remaining_raw": "21635500949139880290932289",
+        "exceeded": false
+      },
+      "borrow_capacity": {
+        "status": "WITHIN_CONFIGURED_CAP",
+        "balance_raw": "16380430983688581124870368",
+        "configured_cap_whole_tokens": 25000000,
+        "configured_cap_raw": "25000000000000000000000000",
+        "remaining_raw": "8619569016311418875129632",
+        "exceeded": false
+      },
+      "reserve_status": {
+        "active": true,
+        "frozen": false,
+        "paused": false,
+        "borrowing_enabled": false
+      },
+      "permissions": {
+        "new_supply_allowed_by_configuration": true,
+        "new_borrowing_allowed_by_configuration": false
+      },
+      "classification_flags": [
+        "NEW_BORROWING_DISABLED"
+      ],
+      "interpretation": "Cap comparisons are balance measurements against configured caps. They do not establish protocol violations, borrower liquidation eligibility, or permission to transact."
+    },
+    {
+      "symbol": "CRV",
+      "underlying_token_address": "0x172370d5cd63279efa6d502dab29171933a610af",
+      "decimals": 18,
+      "supply_capacity": {
+        "status": "ABOVE_CONFIGURED_CAP",
+        "balance_raw": "44491610563325254179577",
+        "configured_cap_whole_tokens": 1,
+        "configured_cap_raw": "1000000000000000000",
+        "remaining_raw": "0",
+        "exceeded": true
+      },
+      "borrow_capacity": {
+        "status": "ABOVE_CONFIGURED_CAP",
+        "balance_raw": "2059703258995625931235",
+        "configured_cap_whole_tokens": 1,
+        "configured_cap_raw": "1000000000000000000",
+        "remaining_raw": "0",
+        "exceeded": true
+      },
+      "reserve_status": {
+        "active": true,
+        "frozen": true,
+        "paused": false,
+        "borrowing_enabled": true
+      },
+      "permissions": {
+        "new_supply_allowed_by_configuration": false,
+        "new_borrowing_allowed_by_configuration": false
+      },
+      "classification_flags": [
+        "FROZEN",
+        "NEW_SUPPLY_DISABLED",
+        "NEW_BORROWING_DISABLED",
+        "SUPPLY_BALANCE_ABOVE_CONFIGURED_CAP",
+        "VARIABLE_DEBT_ABOVE_CONFIGURED_CAP"
+      ],
+      "interpretation": "Cap comparisons are balance measurements against configured caps. They do not establish protocol violations, borrower liquidation eligibility, or permission to transact."
+    },
+    {
+      "symbol": "SUSHI",
+      "underlying_token_address": "0x0b3f868e0be5597d5db7feb59e1cadbb0fdda50a",
+      "decimals": 18,
+      "supply_capacity": {
+        "status": "ABOVE_CONFIGURED_CAP",
+        "balance_raw": "84422953556839738188937",
+        "configured_cap_whole_tokens": 1,
+        "configured_cap_raw": "1000000000000000000",
+        "remaining_raw": "0",
+        "exceeded": true
+      },
+      "borrow_capacity": {
+        "status": "ABOVE_CONFIGURED_CAP",
+        "balance_raw": "38123582120903895975812",
+        "configured_cap_whole_tokens": 1,
+        "configured_cap_raw": "1000000000000000000",
+        "remaining_raw": "0",
+        "exceeded": true
+      },
+      "reserve_status": {
+        "active": true,
+        "frozen": true,
+        "paused": false,
+        "borrowing_enabled": true
+      },
+      "permissions": {
+        "new_supply_allowed_by_configuration": false,
+        "new_borrowing_allowed_by_configuration": false
+      },
+      "classification_flags": [
+        "FROZEN",
+        "NEW_SUPPLY_DISABLED",
+        "NEW_BORROWING_DISABLED",
+        "SUPPLY_BALANCE_ABOVE_CONFIGURED_CAP",
+        "VARIABLE_DEBT_ABOVE_CONFIGURED_CAP"
+      ],
+      "interpretation": "Cap comparisons are balance measurements against configured caps. They do not establish protocol violations, borrower liquidation eligibility, or permission to transact."
+    },
+    {
+      "symbol": "GHST",
+      "underlying_token_address": "0x385eeac5cb85a38a9a07a70c73e0a3271cfb54a7",
+      "decimals": 18,
+      "supply_capacity": {
+        "status": "ABOVE_CONFIGURED_CAP",
+        "balance_raw": "699746206002171968333611",
+        "configured_cap_whole_tokens": 1,
+        "configured_cap_raw": "1000000000000000000",
+        "remaining_raw": "0",
+        "exceeded": true
+      },
+      "borrow_capacity": {
+        "status": "ABOVE_CONFIGURED_CAP",
+        "balance_raw": "7153838758628677882662",
+        "configured_cap_whole_tokens": 1,
+        "configured_cap_raw": "1000000000000000000",
+        "remaining_raw": "0",
+        "exceeded": true
+      },
+      "reserve_status": {
+        "active": true,
+        "frozen": true,
+        "paused": false,
+        "borrowing_enabled": false
+      },
+      "permissions": {
+        "new_supply_allowed_by_configuration": false,
+        "new_borrowing_allowed_by_configuration": false
+      },
+      "classification_flags": [
+        "FROZEN",
+        "NEW_SUPPLY_DISABLED",
+        "NEW_BORROWING_DISABLED",
+        "SUPPLY_BALANCE_ABOVE_CONFIGURED_CAP",
+        "VARIABLE_DEBT_ABOVE_CONFIGURED_CAP"
+      ],
+      "interpretation": "Cap comparisons are balance measurements against configured caps. They do not establish protocol violations, borrower liquidation eligibility, or permission to transact."
+    },
+    {
+      "symbol": "BAL",
+      "underlying_token_address": "0x9a71012b13ca4d3d0cdc72a177df3ef03b0e76a3",
+      "decimals": 18,
+      "supply_capacity": {
+        "status": "ABOVE_CONFIGURED_CAP",
+        "balance_raw": "12686841427490909808876",
+        "configured_cap_whole_tokens": 1,
+        "configured_cap_raw": "1000000000000000000",
+        "remaining_raw": "0",
+        "exceeded": true
+      },
+      "borrow_capacity": {
+        "status": "ABOVE_CONFIGURED_CAP",
+        "balance_raw": "4696123246237210762722",
+        "configured_cap_whole_tokens": 1,
+        "configured_cap_raw": "1000000000000000000",
+        "remaining_raw": "0",
+        "exceeded": true
+      },
+      "reserve_status": {
+        "active": true,
+        "frozen": true,
+        "paused": false,
+        "borrowing_enabled": true
+      },
+      "permissions": {
+        "new_supply_allowed_by_configuration": false,
+        "new_borrowing_allowed_by_configuration": false
+      },
+      "classification_flags": [
+        "FROZEN",
+        "NEW_SUPPLY_DISABLED",
+        "NEW_BORROWING_DISABLED",
+        "SUPPLY_BALANCE_ABOVE_CONFIGURED_CAP",
+        "VARIABLE_DEBT_ABOVE_CONFIGURED_CAP"
+      ],
+      "interpretation": "Cap comparisons are balance measurements against configured caps. They do not establish protocol violations, borrower liquidation eligibility, or permission to transact."
+    },
+    {
+      "symbol": "DPI",
+      "underlying_token_address": "0x85955046df4668e1dd369d2de9f3aeb98dd2a369",
+      "decimals": 18,
+      "supply_capacity": {
+        "status": "ABOVE_CONFIGURED_CAP",
+        "balance_raw": "378570838048225059487",
+        "configured_cap_whole_tokens": 1,
+        "configured_cap_raw": "1000000000000000000",
+        "remaining_raw": "0",
+        "exceeded": true
+      },
+      "borrow_capacity": {
+        "status": "ABOVE_CONFIGURED_CAP",
+        "balance_raw": "28556568037967014066",
+        "configured_cap_whole_tokens": 1,
+        "configured_cap_raw": "1000000000000000000",
+        "remaining_raw": "0",
+        "exceeded": true
+      },
+      "reserve_status": {
+        "active": true,
+        "frozen": true,
+        "paused": false,
+        "borrowing_enabled": true
+      },
+      "permissions": {
+        "new_supply_allowed_by_configuration": false,
+        "new_borrowing_allowed_by_configuration": false
+      },
+      "classification_flags": [
+        "FROZEN",
+        "NEW_SUPPLY_DISABLED",
+        "NEW_BORROWING_DISABLED",
+        "SUPPLY_BALANCE_ABOVE_CONFIGURED_CAP",
+        "VARIABLE_DEBT_ABOVE_CONFIGURED_CAP"
+      ],
+      "interpretation": "Cap comparisons are balance measurements against configured caps. They do not establish protocol violations, borrower liquidation eligibility, or permission to transact."
+    },
+    {
+      "symbol": "EURS",
+      "underlying_token_address": "0xe111178a87a3bff0c8d18decba5798827539ae99",
+      "decimals": 2,
+      "supply_capacity": {
+        "status": "ABOVE_CONFIGURED_CAP",
+        "balance_raw": "13269089",
+        "configured_cap_whole_tokens": 1,
+        "configured_cap_raw": "100",
+        "remaining_raw": "0",
+        "exceeded": true
+      },
+      "borrow_capacity": {
+        "status": "ABOVE_CONFIGURED_CAP",
+        "balance_raw": "12936808",
+        "configured_cap_whole_tokens": 1,
+        "configured_cap_raw": "100",
+        "remaining_raw": "0",
+        "exceeded": true
+      },
+      "reserve_status": {
+        "active": true,
+        "frozen": true,
+        "paused": false,
+        "borrowing_enabled": false
+      },
+      "permissions": {
+        "new_supply_allowed_by_configuration": false,
+        "new_borrowing_allowed_by_configuration": false
+      },
+      "classification_flags": [
+        "FROZEN",
+        "NEW_SUPPLY_DISABLED",
+        "NEW_BORROWING_DISABLED",
+        "SUPPLY_BALANCE_ABOVE_CONFIGURED_CAP",
+        "VARIABLE_DEBT_ABOVE_CONFIGURED_CAP"
+      ],
+      "interpretation": "Cap comparisons are balance measurements against configured caps. They do not establish protocol violations, borrower liquidation eligibility, or permission to transact."
+    },
+    {
+      "symbol": "jEUR",
+      "underlying_token_address": "0x4e3decbb3645551b8a19f0ea1678079fcb33fb4c",
+      "decimals": 18,
+      "supply_capacity": {
+        "status": "ABOVE_CONFIGURED_CAP",
+        "balance_raw": "3254574822548442934428",
+        "configured_cap_whole_tokens": 1,
+        "configured_cap_raw": "1000000000000000000",
+        "remaining_raw": "0",
+        "exceeded": true
+      },
+      "borrow_capacity": {
+        "status": "ABOVE_CONFIGURED_CAP",
+        "balance_raw": "2731259579984243843573",
+        "configured_cap_whole_tokens": 1,
+        "configured_cap_raw": "1000000000000000000",
+        "remaining_raw": "0",
+        "exceeded": true
+      },
+      "reserve_status": {
+        "active": true,
+        "frozen": true,
+        "paused": false,
+        "borrowing_enabled": true
+      },
+      "permissions": {
+        "new_supply_allowed_by_configuration": false,
+        "new_borrowing_allowed_by_configuration": false
+      },
+      "classification_flags": [
+        "FROZEN",
+        "NEW_SUPPLY_DISABLED",
+        "NEW_BORROWING_DISABLED",
+        "SUPPLY_BALANCE_ABOVE_CONFIGURED_CAP",
+        "VARIABLE_DEBT_ABOVE_CONFIGURED_CAP"
+      ],
+      "interpretation": "Cap comparisons are balance measurements against configured caps. They do not establish protocol violations, borrower liquidation eligibility, or permission to transact."
+    },
+    {
+      "symbol": "EURA",
+      "underlying_token_address": "0xe0b52e49357fd4daf2c15e02058dce6bc0057db4",
+      "decimals": 18,
+      "supply_capacity": {
+        "status": "ABOVE_CONFIGURED_CAP",
+        "balance_raw": "6558302875571602929054",
+        "configured_cap_whole_tokens": 1,
+        "configured_cap_raw": "1000000000000000000",
+        "remaining_raw": "0",
+        "exceeded": true
+      },
+      "borrow_capacity": {
+        "status": "ABOVE_CONFIGURED_CAP",
+        "balance_raw": "1653804121460353674609",
+        "configured_cap_whole_tokens": 1,
+        "configured_cap_raw": "1000000000000000000",
+        "remaining_raw": "0",
+        "exceeded": true
+      },
+      "reserve_status": {
+        "active": true,
+        "frozen": true,
+        "paused": false,
+        "borrowing_enabled": false
+      },
+      "permissions": {
+        "new_supply_allowed_by_configuration": false,
+        "new_borrowing_allowed_by_configuration": false
+      },
+      "classification_flags": [
+        "FROZEN",
+        "NEW_SUPPLY_DISABLED",
+        "NEW_BORROWING_DISABLED",
+        "SUPPLY_BALANCE_ABOVE_CONFIGURED_CAP",
+        "VARIABLE_DEBT_ABOVE_CONFIGURED_CAP"
+      ],
+      "interpretation": "Cap comparisons are balance measurements against configured caps. They do not establish protocol violations, borrower liquidation eligibility, or permission to transact."
+    },
+    {
+      "symbol": "miMATIC",
+      "underlying_token_address": "0xa3fa99a148fa48d14ed51d610c367c61876997f1",
+      "decimals": 18,
+      "supply_capacity": {
+        "status": "ABOVE_CONFIGURED_CAP",
+        "balance_raw": "9227748028574114929435",
+        "configured_cap_whole_tokens": 1,
+        "configured_cap_raw": "1000000000000000000",
+        "remaining_raw": "0",
+        "exceeded": true
+      },
+      "borrow_capacity": {
+        "status": "ABOVE_CONFIGURED_CAP",
+        "balance_raw": "10973213349990649645",
+        "configured_cap_whole_tokens": 1,
+        "configured_cap_raw": "1000000000000000000",
+        "remaining_raw": "0",
+        "exceeded": true
+      },
+      "reserve_status": {
+        "active": true,
+        "frozen": true,
+        "paused": false,
+        "borrowing_enabled": true
+      },
+      "permissions": {
+        "new_supply_allowed_by_configuration": false,
+        "new_borrowing_allowed_by_configuration": false
+      },
+      "classification_flags": [
+        "FROZEN",
+        "NEW_SUPPLY_DISABLED",
+        "NEW_BORROWING_DISABLED",
+        "SUPPLY_BALANCE_ABOVE_CONFIGURED_CAP",
+        "VARIABLE_DEBT_ABOVE_CONFIGURED_CAP"
+      ],
+      "interpretation": "Cap comparisons are balance measurements against configured caps. They do not establish protocol violations, borrower liquidation eligibility, or permission to transact."
+    },
+    {
+      "symbol": "stMATIC",
+      "underlying_token_address": "0x3a58a54c066fdc0f2d55fc9c89f0415c92ebf3c4",
+      "decimals": 18,
+      "supply_capacity": {
+        "status": "ABOVE_CONFIGURED_CAP",
+        "balance_raw": "163429090232868437241333",
+        "configured_cap_whole_tokens": 1,
+        "configured_cap_raw": "1000000000000000000",
+        "remaining_raw": "0",
+        "exceeded": true
+      },
+      "borrow_capacity": {
+        "status": "WITHIN_CONFIGURED_CAP",
+        "balance_raw": "0",
+        "configured_cap_whole_tokens": 1,
+        "configured_cap_raw": "1000000000000000000",
+        "remaining_raw": "1000000000000000000",
+        "exceeded": false
+      },
+      "reserve_status": {
+        "active": true,
+        "frozen": true,
+        "paused": false,
+        "borrowing_enabled": false
+      },
+      "permissions": {
+        "new_supply_allowed_by_configuration": false,
+        "new_borrowing_allowed_by_configuration": false
+      },
+      "classification_flags": [
+        "FROZEN",
+        "NEW_SUPPLY_DISABLED",
+        "NEW_BORROWING_DISABLED",
+        "SUPPLY_BALANCE_ABOVE_CONFIGURED_CAP"
+      ],
+      "interpretation": "Cap comparisons are balance measurements against configured caps. They do not establish protocol violations, borrower liquidation eligibility, or permission to transact."
+    },
+    {
+      "symbol": "MaticX",
+      "underlying_token_address": "0xfa68fb4628dff1028cfec22b4162fccd0d45efb6",
+      "decimals": 18,
+      "supply_capacity": {
+        "status": "ABOVE_CONFIGURED_CAP",
+        "balance_raw": "4866139824477543470978652",
+        "configured_cap_whole_tokens": 1,
+        "configured_cap_raw": "1000000000000000000",
+        "remaining_raw": "0",
+        "exceeded": true
+      },
+      "borrow_capacity": {
+        "status": "ABOVE_CONFIGURED_CAP",
+        "balance_raw": "54937622109358216670027",
+        "configured_cap_whole_tokens": 1,
+        "configured_cap_raw": "1000000000000000000",
+        "remaining_raw": "0",
+        "exceeded": true
+      },
+      "reserve_status": {
+        "active": true,
+        "frozen": true,
+        "paused": false,
+        "borrowing_enabled": false
+      },
+      "permissions": {
+        "new_supply_allowed_by_configuration": false,
+        "new_borrowing_allowed_by_configuration": false
+      },
+      "classification_flags": [
+        "FROZEN",
+        "NEW_SUPPLY_DISABLED",
+        "NEW_BORROWING_DISABLED",
+        "SUPPLY_BALANCE_ABOVE_CONFIGURED_CAP",
+        "VARIABLE_DEBT_ABOVE_CONFIGURED_CAP"
+      ],
+      "interpretation": "Cap comparisons are balance measurements against configured caps. They do not establish protocol violations, borrower liquidation eligibility, or permission to transact."
+    },
+    {
+      "symbol": "wstETH",
+      "underlying_token_address": "0x03b54a6e9a984069379fae1a4fc4dbae93b3bccd",
+      "decimals": 18,
+      "supply_capacity": {
+        "status": "WITHIN_CONFIGURED_CAP",
+        "balance_raw": "3863452669943653460681",
+        "configured_cap_whole_tokens": 6000,
+        "configured_cap_raw": "6000000000000000000000",
+        "remaining_raw": "2136547330056346539319",
+        "exceeded": false
+      },
+      "borrow_capacity": {
+        "status": "WITHIN_CONFIGURED_CAP",
+        "balance_raw": "5921501989808526037",
+        "configured_cap_whole_tokens": 354,
+        "configured_cap_raw": "354000000000000000000",
+        "remaining_raw": "348078498010191473963",
+        "exceeded": false
+      },
+      "reserve_status": {
+        "active": true,
+        "frozen": false,
+        "paused": false,
+        "borrowing_enabled": false
+      },
+      "permissions": {
+        "new_supply_allowed_by_configuration": true,
+        "new_borrowing_allowed_by_configuration": false
+      },
+      "classification_flags": [
+        "NEW_BORROWING_DISABLED"
+      ],
+      "interpretation": "Cap comparisons are balance measurements against configured caps. They do not establish protocol violations, borrower liquidation eligibility, or permission to transact."
+    },
+    {
+      "symbol": "USDC",
+      "underlying_token_address": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+      "decimals": 6,
+      "supply_capacity": {
+        "status": "WITHIN_CONFIGURED_CAP",
+        "balance_raw": "25786280800710",
+        "configured_cap_whole_tokens": 50000000,
+        "configured_cap_raw": "50000000000000",
+        "remaining_raw": "24213719199290",
+        "exceeded": false
+      },
+      "borrow_capacity": {
+        "status": "WITHIN_CONFIGURED_CAP",
+        "balance_raw": "16888161490760",
+        "configured_cap_whole_tokens": 25000000,
+        "configured_cap_raw": "25000000000000",
+        "remaining_raw": "8111838509240",
+        "exceeded": false
+      },
+      "reserve_status": {
+        "active": true,
+        "frozen": false,
+        "paused": false,
+        "borrowing_enabled": true
+      },
+      "permissions": {
+        "new_supply_allowed_by_configuration": true,
+        "new_borrowing_allowed_by_configuration": true
+      },
+      "classification_flags": [],
+      "interpretation": "Cap comparisons are balance measurements against configured caps. They do not establish protocol violations, borrower liquidation eligibility, or permission to transact."
+    }
+  ]
+}

@@ -1,0 +1,804 @@
+{
+  "project": "Unified Crypto Intelligence Platform",
+  "dataset": "polygon_aave_reserve_eligibility",
+  "network": "polygon",
+  "chain_id": 137,
+  "pool_address": "0x794a61358D6845594F94dc1DB02A252b5b4814aD",
+  "source_block_number": 97455196,
+  "source_block_hash": "0x2464b755d56ba556333837b23d4540ab4c777eceacd20dd2ab573220e467782a",
+  "source_snapshot": "polygon_aave_configuration_20261117T040424456891Z_block_97455196.json",
+  "reserve_count": 21,
+  "read_only": true,
+  "wallet_used": false,
+  "transaction_sent": false,
+  "classification_scope": "Configuration screening only; not proof of borrower liquidation eligibility or execution permission.",
+  "reserves": [
+    {
+      "symbol": "DAI",
+      "address": "0x8f3cf7ad23cd3cadbd9735aff958023239c6a063",
+      "decimals": 18,
+      "reserve_status": {
+        "active": true,
+        "frozen": false,
+        "paused": false
+      },
+      "new_supply": {
+        "allowed_by_configuration": true
+      },
+      "new_borrowing": {
+        "allowed_by_configuration": true,
+        "borrowing_enabled": true
+      },
+      "collateral": {
+        "configuration_status": "potential_existing_collateral",
+        "ltv_bps": 0,
+        "liquidation_threshold_bps": 7700,
+        "can_support_new_borrowing": false,
+        "potential_existing_collateral": true
+      },
+      "debt": {
+        "existing_debt": "requires_live_user_position_verification",
+        "borrowing_enabled_for_new_debt": true
+      },
+      "liquidation": {
+        "bonus_bps": 10500,
+        "bonus_status": "positive_liquidation_bonus_configured",
+        "execution_eligibility": "not_determined",
+        "requires_live_borrower_and_protocol_validation": true
+      },
+      "review_flags": [
+        "zero_ltv_no_new_borrowing_power"
+      ]
+    },
+    {
+      "symbol": "LINK",
+      "address": "0x53e0bca35ec356bd5dddfebbd1fc0fd03fabad39",
+      "decimals": 18,
+      "reserve_status": {
+        "active": true,
+        "frozen": false,
+        "paused": false
+      },
+      "new_supply": {
+        "allowed_by_configuration": true
+      },
+      "new_borrowing": {
+        "allowed_by_configuration": false,
+        "borrowing_enabled": false
+      },
+      "collateral": {
+        "configuration_status": "potential_existing_collateral",
+        "ltv_bps": 0,
+        "liquidation_threshold_bps": 7100,
+        "can_support_new_borrowing": false,
+        "potential_existing_collateral": true
+      },
+      "debt": {
+        "existing_debt": "requires_live_user_position_verification",
+        "borrowing_enabled_for_new_debt": false
+      },
+      "liquidation": {
+        "bonus_bps": 10750,
+        "bonus_status": "positive_liquidation_bonus_configured",
+        "execution_eligibility": "not_determined",
+        "requires_live_borrower_and_protocol_validation": true
+      },
+      "review_flags": [
+        "zero_ltv_no_new_borrowing_power"
+      ]
+    },
+    {
+      "symbol": "USDC",
+      "address": "0x2791bca1f2de4661ed88a30c99a7a9449aa84174",
+      "decimals": 6,
+      "reserve_status": {
+        "active": true,
+        "frozen": true,
+        "paused": false
+      },
+      "new_supply": {
+        "allowed_by_configuration": false
+      },
+      "new_borrowing": {
+        "allowed_by_configuration": false,
+        "borrowing_enabled": false
+      },
+      "collateral": {
+        "configuration_status": "potential_existing_collateral",
+        "ltv_bps": 0,
+        "liquidation_threshold_bps": 7800,
+        "can_support_new_borrowing": false,
+        "potential_existing_collateral": true
+      },
+      "debt": {
+        "existing_debt": "requires_live_user_position_verification",
+        "borrowing_enabled_for_new_debt": false
+      },
+      "liquidation": {
+        "bonus_bps": 10500,
+        "bonus_status": "positive_liquidation_bonus_configured",
+        "execution_eligibility": "not_determined",
+        "requires_live_borrower_and_protocol_validation": true
+      },
+      "review_flags": [
+        "frozen_new_supply_and_borrow_restrictions",
+        "zero_ltv_no_new_borrowing_power"
+      ]
+    },
+    {
+      "symbol": "WBTC",
+      "address": "0x1bfd67037b42cf73acf2047067bd4f2c47d9bfd6",
+      "decimals": 8,
+      "reserve_status": {
+        "active": true,
+        "frozen": false,
+        "paused": false
+      },
+      "new_supply": {
+        "allowed_by_configuration": true
+      },
+      "new_borrowing": {
+        "allowed_by_configuration": true,
+        "borrowing_enabled": true
+      },
+      "collateral": {
+        "configuration_status": "potential_existing_collateral",
+        "ltv_bps": 7300,
+        "liquidation_threshold_bps": 7800,
+        "can_support_new_borrowing": true,
+        "potential_existing_collateral": true
+      },
+      "debt": {
+        "existing_debt": "requires_live_user_position_verification",
+        "borrowing_enabled_for_new_debt": true
+      },
+      "liquidation": {
+        "bonus_bps": 10850,
+        "bonus_status": "positive_liquidation_bonus_configured",
+        "execution_eligibility": "not_determined",
+        "requires_live_borrower_and_protocol_validation": true
+      },
+      "review_flags": []
+    },
+    {
+      "symbol": "WETH",
+      "address": "0x7ceb23fd6bc0add59e62ac25578270cff1b9f619",
+      "decimals": 18,
+      "reserve_status": {
+        "active": true,
+        "frozen": false,
+        "paused": false
+      },
+      "new_supply": {
+        "allowed_by_configuration": true
+      },
+      "new_borrowing": {
+        "allowed_by_configuration": true,
+        "borrowing_enabled": true
+      },
+      "collateral": {
+        "configuration_status": "potential_existing_collateral",
+        "ltv_bps": 8000,
+        "liquidation_threshold_bps": 8300,
+        "can_support_new_borrowing": true,
+        "potential_existing_collateral": true
+      },
+      "debt": {
+        "existing_debt": "requires_live_user_position_verification",
+        "borrowing_enabled_for_new_debt": true
+      },
+      "liquidation": {
+        "bonus_bps": 10500,
+        "bonus_status": "positive_liquidation_bonus_configured",
+        "execution_eligibility": "not_determined",
+        "requires_live_borrower_and_protocol_validation": true
+      },
+      "review_flags": []
+    },
+    {
+      "symbol": "USDT",
+      "address": "0xc2132d05d31c914a87c6611c10748aeb04b58e8f",
+      "decimals": 6,
+      "reserve_status": {
+        "active": true,
+        "frozen": false,
+        "paused": false
+      },
+      "new_supply": {
+        "allowed_by_configuration": true
+      },
+      "new_borrowing": {
+        "allowed_by_configuration": true,
+        "borrowing_enabled": true
+      },
+      "collateral": {
+        "configuration_status": "potential_existing_collateral",
+        "ltv_bps": 0,
+        "liquidation_threshold_bps": 7800,
+        "can_support_new_borrowing": false,
+        "potential_existing_collateral": true
+      },
+      "debt": {
+        "existing_debt": "requires_live_user_position_verification",
+        "borrowing_enabled_for_new_debt": true
+      },
+      "liquidation": {
+        "bonus_bps": 10500,
+        "bonus_status": "positive_liquidation_bonus_configured",
+        "execution_eligibility": "not_determined",
+        "requires_live_borrower_and_protocol_validation": true
+      },
+      "review_flags": [
+        "zero_ltv_no_new_borrowing_power"
+      ]
+    },
+    {
+      "symbol": "AAVE",
+      "address": "0xd6df932a45c0f255f85145f286ea0b292b21c90b",
+      "decimals": 18,
+      "reserve_status": {
+        "active": true,
+        "frozen": false,
+        "paused": false
+      },
+      "new_supply": {
+        "allowed_by_configuration": true
+      },
+      "new_borrowing": {
+        "allowed_by_configuration": false,
+        "borrowing_enabled": false
+      },
+      "collateral": {
+        "configuration_status": "potential_existing_collateral",
+        "ltv_bps": 0,
+        "liquidation_threshold_bps": 7000,
+        "can_support_new_borrowing": false,
+        "potential_existing_collateral": true
+      },
+      "debt": {
+        "existing_debt": "requires_live_user_position_verification",
+        "borrowing_enabled_for_new_debt": false
+      },
+      "liquidation": {
+        "bonus_bps": 10750,
+        "bonus_status": "positive_liquidation_bonus_configured",
+        "execution_eligibility": "not_determined",
+        "requires_live_borrower_and_protocol_validation": true
+      },
+      "review_flags": [
+        "zero_ltv_no_new_borrowing_power"
+      ]
+    },
+    {
+      "symbol": "WPOL",
+      "address": "0x0d500b1d8e8ef31e21c99d1db9a6444d3adf1270",
+      "decimals": 18,
+      "reserve_status": {
+        "active": true,
+        "frozen": false,
+        "paused": false
+      },
+      "new_supply": {
+        "allowed_by_configuration": true
+      },
+      "new_borrowing": {
+        "allowed_by_configuration": false,
+        "borrowing_enabled": false
+      },
+      "collateral": {
+        "configuration_status": "potential_existing_collateral",
+        "ltv_bps": 6800,
+        "liquidation_threshold_bps": 7300,
+        "can_support_new_borrowing": true,
+        "potential_existing_collateral": true
+      },
+      "debt": {
+        "existing_debt": "requires_live_user_position_verification",
+        "borrowing_enabled_for_new_debt": false
+      },
+      "liquidation": {
+        "bonus_bps": 10700,
+        "bonus_status": "positive_liquidation_bonus_configured",
+        "execution_eligibility": "not_determined",
+        "requires_live_borrower_and_protocol_validation": true
+      },
+      "review_flags": []
+    },
+    {
+      "symbol": "CRV",
+      "address": "0x172370d5cd63279efa6d502dab29171933a610af",
+      "decimals": 18,
+      "reserve_status": {
+        "active": true,
+        "frozen": true,
+        "paused": false
+      },
+      "new_supply": {
+        "allowed_by_configuration": false
+      },
+      "new_borrowing": {
+        "allowed_by_configuration": false,
+        "borrowing_enabled": true
+      },
+      "collateral": {
+        "configuration_status": "potential_existing_collateral",
+        "ltv_bps": 0,
+        "liquidation_threshold_bps": 5000,
+        "can_support_new_borrowing": false,
+        "potential_existing_collateral": true
+      },
+      "debt": {
+        "existing_debt": "requires_live_user_position_verification",
+        "borrowing_enabled_for_new_debt": true
+      },
+      "liquidation": {
+        "bonus_bps": 10500,
+        "bonus_status": "positive_liquidation_bonus_configured",
+        "execution_eligibility": "not_determined",
+        "requires_live_borrower_and_protocol_validation": true
+      },
+      "review_flags": [
+        "frozen_new_supply_and_borrow_restrictions",
+        "zero_ltv_no_new_borrowing_power"
+      ]
+    },
+    {
+      "symbol": "SUSHI",
+      "address": "0x0b3f868e0be5597d5db7feb59e1cadbb0fdda50a",
+      "decimals": 18,
+      "reserve_status": {
+        "active": true,
+        "frozen": true,
+        "paused": false
+      },
+      "new_supply": {
+        "allowed_by_configuration": false
+      },
+      "new_borrowing": {
+        "allowed_by_configuration": false,
+        "borrowing_enabled": true
+      },
+      "collateral": {
+        "configuration_status": "potential_existing_collateral",
+        "ltv_bps": 0,
+        "liquidation_threshold_bps": 4500,
+        "can_support_new_borrowing": false,
+        "potential_existing_collateral": true
+      },
+      "debt": {
+        "existing_debt": "requires_live_user_position_verification",
+        "borrowing_enabled_for_new_debt": true
+      },
+      "liquidation": {
+        "bonus_bps": 11000,
+        "bonus_status": "positive_liquidation_bonus_configured",
+        "execution_eligibility": "not_determined",
+        "requires_live_borrower_and_protocol_validation": true
+      },
+      "review_flags": [
+        "frozen_new_supply_and_borrow_restrictions",
+        "zero_ltv_no_new_borrowing_power"
+      ]
+    },
+    {
+      "symbol": "GHST",
+      "address": "0x385eeac5cb85a38a9a07a70c73e0a3271cfb54a7",
+      "decimals": 18,
+      "reserve_status": {
+        "active": true,
+        "frozen": true,
+        "paused": false
+      },
+      "new_supply": {
+        "allowed_by_configuration": false
+      },
+      "new_borrowing": {
+        "allowed_by_configuration": false,
+        "borrowing_enabled": false
+      },
+      "collateral": {
+        "configuration_status": "potential_existing_collateral",
+        "ltv_bps": 0,
+        "liquidation_threshold_bps": 4500,
+        "can_support_new_borrowing": false,
+        "potential_existing_collateral": true
+      },
+      "debt": {
+        "existing_debt": "requires_live_user_position_verification",
+        "borrowing_enabled_for_new_debt": false
+      },
+      "liquidation": {
+        "bonus_bps": 11500,
+        "bonus_status": "positive_liquidation_bonus_configured",
+        "execution_eligibility": "not_determined",
+        "requires_live_borrower_and_protocol_validation": true
+      },
+      "review_flags": [
+        "frozen_new_supply_and_borrow_restrictions",
+        "zero_ltv_no_new_borrowing_power"
+      ]
+    },
+    {
+      "symbol": "BAL",
+      "address": "0x9a71012b13ca4d3d0cdc72a177df3ef03b0e76a3",
+      "decimals": 18,
+      "reserve_status": {
+        "active": true,
+        "frozen": true,
+        "paused": false
+      },
+      "new_supply": {
+        "allowed_by_configuration": false
+      },
+      "new_borrowing": {
+        "allowed_by_configuration": false,
+        "borrowing_enabled": true
+      },
+      "collateral": {
+        "configuration_status": "potential_existing_collateral",
+        "ltv_bps": 0,
+        "liquidation_threshold_bps": 4200,
+        "can_support_new_borrowing": false,
+        "potential_existing_collateral": true
+      },
+      "debt": {
+        "existing_debt": "requires_live_user_position_verification",
+        "borrowing_enabled_for_new_debt": true
+      },
+      "liquidation": {
+        "bonus_bps": 11000,
+        "bonus_status": "positive_liquidation_bonus_configured",
+        "execution_eligibility": "not_determined",
+        "requires_live_borrower_and_protocol_validation": true
+      },
+      "review_flags": [
+        "frozen_new_supply_and_borrow_restrictions",
+        "zero_ltv_no_new_borrowing_power"
+      ]
+    },
+    {
+      "symbol": "DPI",
+      "address": "0x85955046df4668e1dd369d2de9f3aeb98dd2a369",
+      "decimals": 18,
+      "reserve_status": {
+        "active": true,
+        "frozen": true,
+        "paused": false
+      },
+      "new_supply": {
+        "allowed_by_configuration": false
+      },
+      "new_borrowing": {
+        "allowed_by_configuration": false,
+        "borrowing_enabled": true
+      },
+      "collateral": {
+        "configuration_status": "potential_existing_collateral",
+        "ltv_bps": 0,
+        "liquidation_threshold_bps": 5,
+        "can_support_new_borrowing": false,
+        "potential_existing_collateral": true
+      },
+      "debt": {
+        "existing_debt": "requires_live_user_position_verification",
+        "borrowing_enabled_for_new_debt": true
+      },
+      "liquidation": {
+        "bonus_bps": 11000,
+        "bonus_status": "positive_liquidation_bonus_configured",
+        "execution_eligibility": "not_determined",
+        "requires_live_borrower_and_protocol_validation": true
+      },
+      "review_flags": [
+        "frozen_new_supply_and_borrow_restrictions",
+        "zero_ltv_no_new_borrowing_power",
+        "very_low_liquidation_threshold_review"
+      ]
+    },
+    {
+      "symbol": "EURS",
+      "address": "0xe111178a87a3bff0c8d18decba5798827539ae99",
+      "decimals": 2,
+      "reserve_status": {
+        "active": true,
+        "frozen": true,
+        "paused": false
+      },
+      "new_supply": {
+        "allowed_by_configuration": false
+      },
+      "new_borrowing": {
+        "allowed_by_configuration": false,
+        "borrowing_enabled": false
+      },
+      "collateral": {
+        "configuration_status": "potential_existing_collateral",
+        "ltv_bps": 0,
+        "liquidation_threshold_bps": 7000,
+        "can_support_new_borrowing": false,
+        "potential_existing_collateral": true
+      },
+      "debt": {
+        "existing_debt": "requires_live_user_position_verification",
+        "borrowing_enabled_for_new_debt": false
+      },
+      "liquidation": {
+        "bonus_bps": 10750,
+        "bonus_status": "positive_liquidation_bonus_configured",
+        "execution_eligibility": "not_determined",
+        "requires_live_borrower_and_protocol_validation": true
+      },
+      "review_flags": [
+        "frozen_new_supply_and_borrow_restrictions",
+        "zero_ltv_no_new_borrowing_power"
+      ]
+    },
+    {
+      "symbol": "jEUR",
+      "address": "0x4e3decbb3645551b8a19f0ea1678079fcb33fb4c",
+      "decimals": 18,
+      "reserve_status": {
+        "active": true,
+        "frozen": true,
+        "paused": false
+      },
+      "new_supply": {
+        "allowed_by_configuration": false
+      },
+      "new_borrowing": {
+        "allowed_by_configuration": false,
+        "borrowing_enabled": true
+      },
+      "collateral": {
+        "configuration_status": "no_collateral_capacity_by_threshold",
+        "ltv_bps": 0,
+        "liquidation_threshold_bps": 0,
+        "can_support_new_borrowing": false,
+        "potential_existing_collateral": false
+      },
+      "debt": {
+        "existing_debt": "requires_live_user_position_verification",
+        "borrowing_enabled_for_new_debt": true
+      },
+      "liquidation": {
+        "bonus_bps": 0,
+        "bonus_status": "manual_review",
+        "execution_eligibility": "not_determined",
+        "requires_live_borrower_and_protocol_validation": true
+      },
+      "review_flags": [
+        "frozen_new_supply_and_borrow_restrictions",
+        "zero_ltv_no_new_borrowing_power",
+        "zero_liquidation_threshold",
+        "zero_or_below_100_percent_liquidation_bonus"
+      ]
+    },
+    {
+      "symbol": "EURA",
+      "address": "0xe0b52e49357fd4daf2c15e02058dce6bc0057db4",
+      "decimals": 18,
+      "reserve_status": {
+        "active": true,
+        "frozen": true,
+        "paused": false
+      },
+      "new_supply": {
+        "allowed_by_configuration": false
+      },
+      "new_borrowing": {
+        "allowed_by_configuration": false,
+        "borrowing_enabled": false
+      },
+      "collateral": {
+        "configuration_status": "no_collateral_capacity_by_threshold",
+        "ltv_bps": 0,
+        "liquidation_threshold_bps": 0,
+        "can_support_new_borrowing": false,
+        "potential_existing_collateral": false
+      },
+      "debt": {
+        "existing_debt": "requires_live_user_position_verification",
+        "borrowing_enabled_for_new_debt": false
+      },
+      "liquidation": {
+        "bonus_bps": 0,
+        "bonus_status": "manual_review",
+        "execution_eligibility": "not_determined",
+        "requires_live_borrower_and_protocol_validation": true
+      },
+      "review_flags": [
+        "frozen_new_supply_and_borrow_restrictions",
+        "zero_ltv_no_new_borrowing_power",
+        "zero_liquidation_threshold",
+        "zero_or_below_100_percent_liquidation_bonus"
+      ]
+    },
+    {
+      "symbol": "miMATIC",
+      "address": "0xa3fa99a148fa48d14ed51d610c367c61876997f1",
+      "decimals": 18,
+      "reserve_status": {
+        "active": true,
+        "frozen": true,
+        "paused": false
+      },
+      "new_supply": {
+        "allowed_by_configuration": false
+      },
+      "new_borrowing": {
+        "allowed_by_configuration": false,
+        "borrowing_enabled": true
+      },
+      "collateral": {
+        "configuration_status": "potential_existing_collateral",
+        "ltv_bps": 0,
+        "liquidation_threshold_bps": 100,
+        "can_support_new_borrowing": false,
+        "potential_existing_collateral": true
+      },
+      "debt": {
+        "existing_debt": "requires_live_user_position_verification",
+        "borrowing_enabled_for_new_debt": true
+      },
+      "liquidation": {
+        "bonus_bps": 10500,
+        "bonus_status": "positive_liquidation_bonus_configured",
+        "execution_eligibility": "not_determined",
+        "requires_live_borrower_and_protocol_validation": true
+      },
+      "review_flags": [
+        "frozen_new_supply_and_borrow_restrictions",
+        "zero_ltv_no_new_borrowing_power",
+        "very_low_liquidation_threshold_review"
+      ]
+    },
+    {
+      "symbol": "stMATIC",
+      "address": "0x3a58a54c066fdc0f2d55fc9c89f0415c92ebf3c4",
+      "decimals": 18,
+      "reserve_status": {
+        "active": true,
+        "frozen": true,
+        "paused": false
+      },
+      "new_supply": {
+        "allowed_by_configuration": false
+      },
+      "new_borrowing": {
+        "allowed_by_configuration": false,
+        "borrowing_enabled": false
+      },
+      "collateral": {
+        "configuration_status": "potential_existing_collateral",
+        "ltv_bps": 0,
+        "liquidation_threshold_bps": 5800,
+        "can_support_new_borrowing": false,
+        "potential_existing_collateral": true
+      },
+      "debt": {
+        "existing_debt": "requires_live_user_position_verification",
+        "borrowing_enabled_for_new_debt": false
+      },
+      "liquidation": {
+        "bonus_bps": 11000,
+        "bonus_status": "positive_liquidation_bonus_configured",
+        "execution_eligibility": "not_determined",
+        "requires_live_borrower_and_protocol_validation": true
+      },
+      "review_flags": [
+        "frozen_new_supply_and_borrow_restrictions",
+        "zero_ltv_no_new_borrowing_power"
+      ]
+    },
+    {
+      "symbol": "MaticX",
+      "address": "0xfa68fb4628dff1028cfec22b4162fccd0d45efb6",
+      "decimals": 18,
+      "reserve_status": {
+        "active": true,
+        "frozen": true,
+        "paused": false
+      },
+      "new_supply": {
+        "allowed_by_configuration": false
+      },
+      "new_borrowing": {
+        "allowed_by_configuration": false,
+        "borrowing_enabled": false
+      },
+      "collateral": {
+        "configuration_status": "potential_existing_collateral",
+        "ltv_bps": 0,
+        "liquidation_threshold_bps": 6000,
+        "can_support_new_borrowing": false,
+        "potential_existing_collateral": true
+      },
+      "debt": {
+        "existing_debt": "requires_live_user_position_verification",
+        "borrowing_enabled_for_new_debt": false
+      },
+      "liquidation": {
+        "bonus_bps": 11000,
+        "bonus_status": "positive_liquidation_bonus_configured",
+        "execution_eligibility": "not_determined",
+        "requires_live_borrower_and_protocol_validation": true
+      },
+      "review_flags": [
+        "frozen_new_supply_and_borrow_restrictions",
+        "zero_ltv_no_new_borrowing_power"
+      ]
+    },
+    {
+      "symbol": "wstETH",
+      "address": "0x03b54a6e9a984069379fae1a4fc4dbae93b3bccd",
+      "decimals": 18,
+      "reserve_status": {
+        "active": true,
+        "frozen": false,
+        "paused": false
+      },
+      "new_supply": {
+        "allowed_by_configuration": true
+      },
+      "new_borrowing": {
+        "allowed_by_configuration": false,
+        "borrowing_enabled": false
+      },
+      "collateral": {
+        "configuration_status": "potential_existing_collateral",
+        "ltv_bps": 7500,
+        "liquidation_threshold_bps": 7900,
+        "can_support_new_borrowing": true,
+        "potential_existing_collateral": true
+      },
+      "debt": {
+        "existing_debt": "requires_live_user_position_verification",
+        "borrowing_enabled_for_new_debt": false
+      },
+      "liquidation": {
+        "bonus_bps": 10720,
+        "bonus_status": "positive_liquidation_bonus_configured",
+        "execution_eligibility": "not_determined",
+        "requires_live_borrower_and_protocol_validation": true
+      },
+      "review_flags": []
+    },
+    {
+      "symbol": "USDC",
+      "address": "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
+      "decimals": 6,
+      "reserve_status": {
+        "active": true,
+        "frozen": false,
+        "paused": false
+      },
+      "new_supply": {
+        "allowed_by_configuration": true
+      },
+      "new_borrowing": {
+        "allowed_by_configuration": true,
+        "borrowing_enabled": true
+      },
+      "collateral": {
+        "configuration_status": "potential_existing_collateral",
+        "ltv_bps": 0,
+        "liquidation_threshold_bps": 7800,
+        "can_support_new_borrowing": false,
+        "potential_existing_collateral": true
+      },
+      "debt": {
+        "existing_debt": "requires_live_user_position_verification",
+        "borrowing_enabled_for_new_debt": true
+      },
+      "liquidation": {
+        "bonus_bps": 10500,
+        "bonus_status": "positive_liquidation_bonus_configured",
+        "execution_eligibility": "not_determined",
+        "requires_live_borrower_and_protocol_validation": true
+      },
+      "review_flags": [
+        "zero_ltv_no_new_borrowing_power"
+      ]
+    }
+  ]
+}

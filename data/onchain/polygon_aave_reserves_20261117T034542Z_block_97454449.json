@@ -1,0 +1,15 @@
+{
+  "project": "Unified Crypto Intelligence Platform",
+  "dataset": "Polygon Aave V3 reserve inventory",
+  "network": "Polygon Mainnet",
+  "chain_id": 137,
+  "pool_address": "0x794a61358D6845594F94dc1DB02A252b5b4814aD",
+  "block_number": 97454449,
+  "block_hash": "0x4c297113de4ad9df6cf531718579f3182f09150e4945784d26febeb0b84cb92f",
+  "block_timestamp_utc": "2026-11-17T03:45:43+00:00",
+  "captured_at_utc": "2026-11-17T03:45:42.866239+00:00",
+  "read_only": true,
+  "wallet_used": false,
+  "reserve_count": 0,
+  "reserves": []
+}

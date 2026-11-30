@@ -1,0 +1,58 @@
+{
+  "report_type": "liquidation_opportunity_scan",
+  "generated_at": "2026-11-22T16:19:52.175550+00:00",
+  "network": "Polygon Mainnet",
+  "chain_id": 137,
+  "block_number": 97459634,
+  "source": "local_snapshots",
+  "counts": {
+    "accounts_scanned": 2,
+    "liquidatable": 0,
+    "profitable": 0
+  },
+  "totals": {
+    "potential_net_profit_usd": "0",
+    "potential_repay_usd": "0"
+  },
+  "safety": {
+    "read_only": true,
+    "wallet_used": false,
+    "private_keys_used": false,
+    "transaction_sent": false,
+    "execution_enabled": false
+  },
+  "opportunities": [
+    {
+      "wallet": "0x6024d1a32468a532f5c6cb2f0472574158c2cbc9",
+      "health_factor": "2.440409",
+      "debt_usd": "817251.151795",
+      "collateral_usd": "2402924.261662",
+      "close_factor": "0",
+      "repay_usd": "0",
+      "bonus_usd": "0",
+      "slippage_usd": "0",
+      "gas_usd": "0",
+      "net_profit_usd": "0",
+      "liquidatable": false,
+      "profitable": false,
+      "reason": "healthy",
+      "score": "0"
+    },
+    {
+      "wallet": "0x6024d1a32468a532f5c6cb2f0472574158c2cbc9",
+      "health_factor": "2.44217",
+      "debt_usd": "816491.660776",
+      "collateral_usd": "2402423.739712",
+      "close_factor": "0",
+      "repay_usd": "0",
+      "bonus_usd": "0",
+      "slippage_usd": "0",
+      "gas_usd": "0",
+      "net_profit_usd": "0",
+      "liquidatable": false,
+      "profitable": false,
+      "reason": "healthy",
+      "score": "0"
+    }
+  ]
+}

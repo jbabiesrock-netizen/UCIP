@@ -1,0 +1,18 @@
+{
+  "snapshot_type": "borrower_health_factor",
+  "wallet_address": "0xaaaa000000000000000000000000000000000001",
+  "block_number": 1100,
+  "account_data": {
+    "health_factor": "0.941",
+    "total_debt_usd_approx": "120000",
+    "total_collateral_usd_approx": "116500",
+    "liquidation_threshold_percent": "83",
+    "ltv_percent": "80"
+  },
+  "safety": {
+    "read_only": true,
+    "wallet_used": false,
+    "private_keys_used": false,
+    "transaction_sent": false
+  }
+}
