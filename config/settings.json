@@ -1,0 +1,30 @@
+{
+  "project": {
+    "name": "Unified Crypto Intelligence Platform",
+    "version": "0.5.0",
+    "environment": "development"
+  },
+  "trading": {
+    "enabled": false,
+    "paper_trading": true,
+    "default_timeframe": "1m",
+    "symbols": [
+      "BTC/USDT",
+      "ETH/USDT",
+      "SOL/USDT"
+    ]
+  },
+  "liquidation": {
+    "monitoring_enabled": false,
+    "execution_enabled": false,
+    "network": "research_only"
+  },
+  "security": {
+    "wallet_connections_enabled": false,
+    "private_keys_required": false
+  },
+  "logging": {
+    "level": "INFO",
+    "file": "logs/platform.log"
+  }
+}
