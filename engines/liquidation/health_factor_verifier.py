@@ -20,12 +20,14 @@ import requests
 from dotenv import load_dotenv
 
 from chain import UnknownChainError, resolve_chain
+from core.keccak import function_selector
 from protocols.aave_v3 import AaveV3Adapter
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 OUTPUT_DIR = PROJECT_ROOT / "data" / "onchain" / "borrower_verification"
 
 DEFAULT_CHAIN = "polygon"
+GET_USER_ACCOUNT_DATA_SELECTOR = function_selector("getUserAccountData(address)")
 UINT256_MAX = (1 << 256) - 1
 USD_SCALE = Decimal(10) ** 8
 HEALTH_FACTOR_SCALE = Decimal(10) ** 18
@@ -143,17 +145,9 @@ def verify_borrower(wallet, chain=DEFAULT_CHAIN):
     block_number = int(rpc_call(rpc_url, "eth_blockNumber", []), 16)
     block_tag = hex(block_number)
 
-    signature = "getUserAccountData(address)"
-    selector = rpc_call(
-        rpc_url,
-        "web3_sha3",
-        ["0x" + signature.encode("ascii").hex()],
-    )[:10]
-
-    if len(selector) != 10:
-        raise RuntimeError("Could not calculate the Pool function selector.")
-
-    call_data = selector + wallet[2:].lower().rjust(64, "0")
+    # Computed locally, never round-tripped to the node: `web3_sha3` is a
+    # legacy non-standard method that Monad does not implement.
+    call_data = GET_USER_ACCOUNT_DATA_SELECTOR + wallet[2:].lower().rjust(64, "0")
 
     raw = rpc_call(
         rpc_url,
