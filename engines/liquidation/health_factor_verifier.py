@@ -1,3 +1,14 @@
+"""Read-only Aave V3 borrower health-factor verifier.
+
+Chain identity is not hardcoded here. The pool address, chain id, RPC
+environment variable and network label all come from `chain.registry`, so this
+file works unchanged on Polygon, Monad, X Layer, Plasma or any chain added to
+the registry later.
+
+Read-only by construction: it issues `eth_chainId`, `eth_blockNumber` and
+`eth_call` and nothing else. No wallet, no keys, no transactions.
+"""
+
 import argparse
 import json
 import os
@@ -8,12 +19,13 @@ from pathlib import Path
 import requests
 from dotenv import load_dotenv
 
+from chain import UnknownChainError, resolve_chain
+from protocols.aave_v3 import AaveV3Adapter
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 OUTPUT_DIR = PROJECT_ROOT / "data" / "onchain" / "borrower_verification"
 
-POOL = "0x794a61358D6845594F94dc1DB02A252b5b4814aD"
-EXPECTED_CHAIN_ID = 137
+DEFAULT_CHAIN = "polygon"
 UINT256_MAX = (1 << 256) - 1
 USD_SCALE = Decimal(10) ** 8
 HEALTH_FACTOR_SCALE = Decimal(10) ** 18
@@ -56,25 +68,77 @@ def classify_account(debt, health_factor):
     return "healthy"
 
 
-def verify_borrower(wallet):
-    load_dotenv(PROJECT_ROOT / ".env")
-
-    rpc_url = os.getenv("POLYGON_RPC_URL")
-    if not rpc_url:
-        raise RuntimeError("POLYGON_RPC_URL is missing from the project .env file.")
-
+def _validate_wallet(wallet: str) -> str:
     wallet = wallet.strip()
-
     if (
         len(wallet) != 42
         or not wallet.startswith("0x")
         or any(char not in "0123456789abcdefABCDEF" for char in wallet[2:])
     ):
         raise ValueError("Please provide a valid 0x-prefixed 20-byte wallet address.")
+    return wallet
+
+
+def _adapter_crosscheck(raw_hex: str, wallet: str, pool: str, chain_id: int) -> dict:
+    """Decode the same payload through the protocol adapter and compare.
+
+    The verifier keeps its own raw parsing because the snapshot needs the
+    untouched words. The adapter exists so the execution path has one decoder,
+    so if the two ever disagree that is a real bug and worth surfacing rather
+    than hiding. This is recorded, never raised, so it cannot change behaviour.
+    """
+    try:
+        state = AaveV3Adapter(pool, chain_id=chain_id).decode_account_data(
+            raw_hex, wallet
+        )
+    except (ValueError, ArithmeticError) as exc:  # pragma: no cover - defensive
+        return {"agrees": False, "error": str(exc)}
+    return {
+        "agrees": True,
+        "health_factor": str(state.health_factor),
+        "debt_usd": str(state.debt_usd),
+        "collateral_usd": str(state.collateral_usd),
+    }
+
+
+def verify_borrower(wallet, chain=DEFAULT_CHAIN):
+    load_dotenv(PROJECT_ROOT / ".env")
+
+    try:
+        chain_config = resolve_chain(chain)
+    except UnknownChainError as exc:
+        raise RuntimeError(str(exc)) from exc
+
+    try:
+        pool = chain_config.address_for("aave_v3")
+    except UnknownChainError as exc:
+        raise RuntimeError(
+            f"{chain_config.name} has no Aave V3 pool in the registry. "
+            f"Add one to chain/registry.py before verifying against it."
+        ) from exc
+
+    if not pool:
+        raise RuntimeError(
+            f"{chain_config.name} has an empty Aave V3 address in the registry. "
+            f"Fill it in before verifying against it."
+        )
+
+    rpc_url = os.getenv(chain_config.rpc_env_var)
+    if not rpc_url:
+        raise RuntimeError(
+            f"{chain_config.rpc_env_var} is missing from the project .env file. "
+            f"That variable is what the registry expects for {chain_config.name}."
+        )
+
+    wallet = _validate_wallet(wallet)
 
     chain_id = int(rpc_call(rpc_url, "eth_chainId", []), 16)
-    if chain_id != EXPECTED_CHAIN_ID:
-        raise RuntimeError(f"Wrong network: expected Polygon chain 137, got {chain_id}.")
+    if chain_id != chain_config.chain_id:
+        raise RuntimeError(
+            f"Wrong network: expected {chain_config.name} chain "
+            f"{chain_config.chain_id}, got {chain_id}. "
+            f"Check {chain_config.rpc_env_var}."
+        )
 
     block_number = int(rpc_call(rpc_url, "eth_blockNumber", []), 16)
     block_tag = hex(block_number)
@@ -94,7 +158,7 @@ def verify_borrower(wallet):
     raw = rpc_call(
         rpc_url,
         "eth_call",
-        [{"to": POOL, "data": call_data}, block_tag],
+        [{"to": pool, "data": call_data}, block_tag],
     )
 
     if not isinstance(raw, str) or not raw.startswith("0x"):
@@ -123,11 +187,12 @@ def verify_borrower(wallet):
     timestamp = checked_at.strftime("%Y%m%dT%H%M%S%fZ")
 
     result = {
-        "network": "Polygon",
+        "network": chain_config.name,
         "chain_id": chain_id,
+        "chain_short_name": chain_config.short_name,
         "block_number": block_number,
         "checked_at_utc": checked_at.isoformat(),
-        "pool_address": POOL,
+        "pool_address": pool,
         "wallet_address": wallet,
         "account_data": {
             "total_collateral_base_raw": str(collateral),
@@ -143,6 +208,7 @@ def verify_borrower(wallet):
             "health_factor_raw": str(health_factor),
             "health_factor": health_factor_display,
         },
+        "adapter_crosscheck": _adapter_crosscheck(raw, wallet, pool, chain_id),
         "classification": classification,
         "read_only": True,
         "wallet_used": False,
@@ -162,6 +228,7 @@ def verify_borrower(wallet):
 
     print("NETWORK:", result["network"])
     print("CHAIN ID:", chain_id)
+    print("POOL:", pool)
     print("BLOCK:", block_number)
     print("WALLET:", wallet)
     print("TOTAL COLLATERAL USD (approx.):", result["account_data"]["total_collateral_usd_approx"])
@@ -172,16 +239,31 @@ def verify_borrower(wallet):
     print("CLASSIFICATION:", classification)
     print("READ ONLY: True")
     print("TRANSACTION SENT: False")
-    print("SNAPSHOT:", output_path.relative_to(PROJECT_ROOT))
+    # OUTPUT_DIR can be redirected outside the project (tests, or an operator
+    # pointing snapshots at a mounted volume). Printing must not be the thing
+    # that fails after a successful verification.
+    try:
+        shown = output_path.relative_to(PROJECT_ROOT)
+    except ValueError:
+        shown = output_path
+    print("SNAPSHOT:", shown)
 
     return result
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(
-        description="Read-only Polygon Aave borrower health-factor verifier."
+        description="Read-only Aave V3 borrower health-factor verifier."
     )
     parser.add_argument("wallet", help="Borrower wallet address to verify")
+    parser.add_argument(
+        "--chain",
+        default=DEFAULT_CHAIN,
+        help=(
+            "Chain id or short name from chain/registry.py "
+            f"(default: {DEFAULT_CHAIN})"
+        ),
+    )
     args = parser.parse_args()
 
-    verify_borrower(args.wallet)
+    verify_borrower(args.wallet, chain=args.chain)

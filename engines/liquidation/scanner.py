@@ -15,6 +15,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Callable, Iterable
 
+from chain import UnknownChainError, resolve_chain
 from engines.liquidation.scoring import (
     LiquidationConfig,
     LiquidationOpportunity,
@@ -24,6 +25,7 @@ from engines.liquidation.scoring import (
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 OPPORTUNITY_DIR = PROJECT_ROOT / "data" / "onchain" / "opportunities"
+DEFAULT_CHAIN = "polygon"
 
 
 def _utc_stamp() -> str:
@@ -65,20 +67,30 @@ def scan_accounts(
     return rank(scored)
 
 
+def _resolve_chain_or_raise(chain):
+    try:
+        return resolve_chain(chain)
+    except UnknownChainError as exc:
+        raise ValueError(str(exc)) from exc
+
+
 def build_report(
     opportunities: list[LiquidationOpportunity],
     *,
     block_number: int | None = None,
     source: str = "injected",
+    chain=DEFAULT_CHAIN,
 ) -> dict:
     liquidatable = [o for o in opportunities if o.liquidatable]
     profitable = [o for o in opportunities if o.profitable]
+    chain_config = _resolve_chain_or_raise(chain)
 
     return {
         "report_type": "liquidation_opportunity_scan",
         "generated_at": datetime.now(timezone.utc).isoformat(),
-        "network": "Polygon Mainnet",
-        "chain_id": 137,
+        "network": chain_config.name,
+        "chain_id": chain_config.chain_id,
+        "chain_short_name": chain_config.short_name,
         "block_number": block_number,
         "source": source,
         "counts": {
@@ -122,10 +134,16 @@ def run_scan(
     directory: Path | None = None,
     persist: bool = True,
     source: str = "injected",
+    chain=DEFAULT_CHAIN,
 ) -> tuple[dict, Path | None]:
     """Score accounts, build a report, and optionally persist it."""
     opportunities = scan_accounts(accounts, config=config)
-    report = build_report(opportunities, block_number=block_number, source=source)
+    report = build_report(
+        opportunities,
+        block_number=block_number,
+        source=source,
+        chain=chain,
+    )
     path = save_report(report, directory) if persist else None
     return report, path
 
@@ -150,12 +168,23 @@ def scan_from_local_snapshots(
     persist: bool = True,
     directory: Path | None = None,
     snapshots_dir: Path | None = None,
+    chain=DEFAULT_CHAIN,
 ) -> tuple[dict, Path | None]:
-    """Offline scan using committed snapshots (real, or a labelled fixture)."""
+    """Offline scan using committed snapshots (real, or a labelled fixture).
+
+    If the snapshots were produced by the verifier they carry a `chain_id`, so
+    the report describes the chain the data actually came from rather than the
+    default. That keeps an old Polygon snapshot from being mislabelled as
+    Monad after a registry change.
+    """
     snapshots = load_verification_snapshots(snapshots_dir)
     accounts = [account_from_verification(s) for s in snapshots]
     block = next(
         (s.get("block_number") for s in snapshots if s.get("block_number")),
+        None,
+    )
+    snapshot_chain = next(
+        (s.get("chain_id") for s in snapshots if s.get("chain_id")),
         None,
     )
     return run_scan(
@@ -165,4 +194,5 @@ def scan_from_local_snapshots(
         directory=directory,
         persist=persist,
         source="local_snapshots",
+        chain=snapshot_chain or chain,
     )
