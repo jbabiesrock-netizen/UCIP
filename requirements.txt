@@ -1,0 +1,7 @@
+# Runtime dependencies for UCIP
+# Everything else in the project is Python standard library only.
+requests>=2.31,<3
+python-dotenv>=1.0,<2
+
+# Development / test
+pytest>=8.0,<9
